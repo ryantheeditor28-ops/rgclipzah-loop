@@ -347,14 +347,12 @@
    "youtube:j8KzCYt-468",
    "youtube:4hzjvUMZeok",
    "youtube:nxbUrkz7nuM"
+  ],
+  "bf607df4": [
+   "tiktok:7713123241765686541"
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-26T08:30:58+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-26T10:30:58+00:00",
    "ok": true,
@@ -499,355 +497,14 @@
    "at": "2026-11-28T18:30:57+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-11-28T20:31:42+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video), 26 failed"
   }
  ],
  "items": [
-  {
-   "key": "youtube:okBoq08tX3I",
-   "source": "youtube Armanyt89",
-   "title": "She Came Back For Him..\ud83e\udd7a\u2764\ufe0f\" | The Magic Roads | Headlights ( feat. KIDDO) #shorts #kindness #magic",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=okBoq08tX3I",
-   "at": "2026-11-26T16:32:05+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] okBoq08tX3I: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:2cQY_PbTqR0",
-   "source": "youtube Armanyt89",
-   "title": "Pure Heart ..\ud83e\udd7a\u2764\ufe0f\" | The Good Dinosaur | Headlights ( feat. KIDDO) #shorts #kindness #happiness",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=2cQY_PbTqR0",
-   "at": "2026-11-26T16:32:06+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] 2cQY_PbTqR0: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:ULAnEBcNV7o",
-   "source": "youtube CLIPSEDIT.88",
-   "title": "\"This is our Future BTW!\" - I, Robot Edit | Washing Machine Heart (Slowed & Reverb) #shorts #fyp",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=ULAnEBcNV7o",
-   "at": "2026-11-26T16:32:09+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] ULAnEBcNV7o: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:_xMmn18oWEE",
-   "source": "youtube CLIPSEDIT.88",
-   "title": "\"My Wife Loves YOU!\" - Loki Edit | Undress Rehearsal (Hardtekk - Slowed) #shorts #edit #viral #fyp",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=_xMmn18oWEE",
-   "at": "2026-11-26T16:32:10+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] _xMmn18oWEE: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:reQuVIGjCgw",
-   "source": "youtube FireflyEdtx",
-   "title": "\"He Passed As Human\" | Kingsman: The Secret Service | Hymn For The Weekend - Coldplay #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=reQuVIGjCgw",
-   "at": "2026-11-26T16:32:13+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] reQuVIGjCgw: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:PNWiInXEXWc",
-   "source": "youtube FireflyEdtx",
-   "title": "\"He Lost His Best Friend\" | Flashpoint | Hymn For The Weekend - Coldplay #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=PNWiInXEXWc",
-   "at": "2026-11-26T16:32:14+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] PNWiInXEXWc: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:JxuOilOHRF0",
-   "source": "youtube xCROSSx3",
-   "title": "\"Bro can literally fly\" - Hulk | MONTAGEM ROYAL - NUEKI (Slowed)",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=JxuOilOHRF0",
-   "at": "2026-11-26T16:32:17+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] JxuOilOHRF0: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:Bb2XLTQGZKs",
-   "source": "youtube xCROSSx3",
-   "title": "\"This was the part of his training\" - Kurt Sloane | SEM CONTROLE (Slowed)",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=Bb2XLTQGZKs",
-   "at": "2026-11-26T16:32:18+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] Bb2XLTQGZKs: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:JhffeNS2EnA",
-   "source": "youtube Maqurak",
-   "title": "\"Fought Terminator at this age\ud83d\udc80\" | Sarah Connor | MONTAGEM AHORA - NUEKI",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=JhffeNS2EnA",
-   "at": "2026-11-26T16:32:21+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] JhffeNS2EnA: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:NDnBt7INDGI",
-   "source": "youtube Maqurak",
-   "title": "\"The Gangster Trapped The Killer\ud83d\udc80\" | Don Lee | House of Memories - Panic! At The Disco",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=NDnBt7INDGI",
-   "at": "2026-11-26T16:32:22+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] NDnBt7INDGI: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:C8ujT5hk7ks",
-   "source": "youtube Ardan-editzz",
-   "title": "AURA OF RED BULL \u2620\ufe0f\ud83d\udd25 | The Energy That Never Stops \ud83d\udc51 | #redbull #shorts #trending",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=C8ujT5hk7ks",
-   "at": "2026-11-26T16:32:25+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] C8ujT5hk7ks: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:ElyDAq9bS60",
-   "source": "youtube Ardan-editzz",
-   "title": "AURA OF RED BULL PART 4 \u2620\ufe0f\ud83d\udd25 | The World Runs on Its Energy \ud83d\udc51 | #redbull #shorts #trending",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=ElyDAq9bS60",
-   "at": "2026-11-26T16:32:27+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] ElyDAq9bS60: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:RkAkDnZ3qDw",
-   "source": "youtube buschx_ae",
-   "title": "Spider-Man headbops \ud83d\ude42\u200d\u2195\ufe0f // \ud83c\udfb5Song: MONTAGEM COZES ABECE (Vocal Remix) - Scythermane // #spiderman",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=RkAkDnZ3qDw",
-   "at": "2026-11-26T16:32:29+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] RkAkDnZ3qDw: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:i7Ige_Olwho",
-   "source": "youtube buschx_ae",
-   "title": "TASM Gwen Stacy is better // Presets in bio // #spiderman #marvel #edit #gwenstacy",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=i7Ige_Olwho",
-   "at": "2026-11-26T16:32:30+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] i7Ige_Olwho: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:ROK3Zr80FXQ",
-   "source": "youtube Avexnedit",
-   "title": "\"he's him?\" - Han's Rx-7 Edit | Six days (Remix)",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=ROK3Zr80FXQ",
-   "at": "2026-11-26T16:32:33+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] ROK3Zr80FXQ: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:9vhRntOYTVE",
-   "source": "youtube Avexnedit",
-   "title": "\"not today \"- Mercedes edit | SEM DEMORA",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=9vhRntOYTVE",
-   "at": "2026-11-26T16:32:34+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] 9vhRntOYTVE: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:cnMT5ibXIj8",
-   "source": "youtube real_neox-EDITS",
-   "title": "' When Cap picked up Mjolnir \ud83d\udd25\ud83d\udc80\"- | Captain America- Edit",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=cnMT5ibXIj8",
-   "at": "2026-11-26T16:32:37+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] cnMT5ibXIj8: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "youtube:bvyLscExeG4",
-   "source": "youtube real_neox-EDITS",
-   "title": "' The Return of Captain America \ud83d\udd25\"- | Captain America Edit | #captainamerica #edit",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=bvyLscExeG4",
-   "at": "2026-11-26T16:32:38+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] bvyLscExeG4: Video unavailable. This content isn\u2019t available."
-  },
-  {
-   "key": "tiktok:7712406194882727199",
-   "source": "tiktok jxudk24",
-   "title": "On Thursday,October 16th,when CBS permieres the new season,we\u2019ll have...",
-   "kind": "video",
-   "url": "https://www.tiktok.com/@jxudk24/video/7712406194882727199",
-   "at": "2026-11-26T16:32:50+00:00",
-   "status": "posted",
-   "package": "20261126-1633-e19fc4",
-   "results": [
-    {
-     "platform": "youtube",
-     "ok": true,
-     "url": "https://www.youtube.com/shorts/0cbPpImza-U",
-     "error": "",
-     "quota": false
-    },
-    {
-     "platform": "instagram",
-     "ok": true,
-     "url": "https://www.instagram.com/reel/DgNi10NqtN_/",
-     "error": "",
-     "quota": false
-    },
-    {
-     "platform": "facebook",
-     "ok": true,
-     "url": "https://www.facebook.com/reel/1176645691890703",
-     "error": "",
-     "quota": false
-    }
-   ],
-   "detail": "youtube: posted; instagram: posted; facebook: posted"
-  },
-  {
-   "key": "youtube:TlklP32B_Hs",
-   "source": "youtube alizedits",
-   "title": "New Additon! - Corsair HS35 V3 #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=TlklP32B_Hs",
-   "at": "2026-11-26T18:31:44+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] TlklP32B_Hs: Requested format is not available. Use --list-formats for a list of available formats"
-  },
-  {
-   "key": "youtube:spGtZd74D5o",
-   "source": "youtube alizedits",
-   "title": "DREAM + DEDICATION #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=spGtZd74D5o",
-   "at": "2026-11-26T18:32:08+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] spGtZd74D5o: Requested format is not available. Use --list-formats for a list of available formats"
-  },
-  {
-   "key": "youtube:w0raibjQi4o",
-   "source": "youtube TaleTalker088",
-   "title": "Bro's authority is on another level. \ud83d\ude02\ud83d\ude05",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=w0raibjQi4o",
-   "at": "2026-11-26T18:32:35+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] w0raibjQi4o: Requested format is not available. Use --list-formats for a list of available formats"
-  },
-  {
-   "key": "youtube:_Y1kTny7V3s",
-   "source": "youtube TaleTalker088",
-   "title": "He's the most polite robber I've ever seen. \ud83d\ude33\ud83d\ude02",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=_Y1kTny7V3s",
-   "at": "2026-11-26T18:32:58+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] _Y1kTny7V3s: Requested format is not available. Use --list-formats for a list of available formats"
-  },
-  {
-   "key": "youtube:102L-ssLKWc",
-   "source": "youtube YahBak",
-   "title": "\u201cThe Element Man Who Can Turn Into Any Substance.\u201d\u2620\ufe0f\ud83d\udd25 |Superman| #Trending #Shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=102L-ssLKWc",
-   "at": "2026-11-26T18:33:23+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] 102L-ssLKWc: Requested format is not available. Use --list-formats for a list of available formats"
-  },
-  {
-   "key": "youtube:zw4tkVBE7X8",
-   "source": "youtube YahBak",
-   "title": "\u201cAn elegant gentleman assassin who follows the rules.\u201d\u2620\ufe0f\ud83d\udd25 | Most Dangerous Game | #Trending #Shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=zw4tkVBE7X8",
-   "at": "2026-11-26T18:33:50+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] zw4tkVBE7X8: Requested format is not available. Use --list-formats for a list of available formats"
-  },
-  {
-   "key": "youtube:A7KXjMF58cs",
-   "source": "youtube sippymemes",
-   "title": "mr.beast just be doing anything \ud83d\ude2d\ud83d\udc94",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=A7KXjMF58cs",
-   "at": "2026-11-26T18:34:17+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] A7KXjMF58cs: Requested format is not available. Use --list-formats for a list of available formats"
-  },
-  {
-   "key": "youtube:nLiYPzwq01E",
-   "source": "youtube sippymemes",
-   "title": "how did they graduate high school \ud83d\ude4f",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=nLiYPzwq01E",
-   "at": "2026-11-26T18:34:42+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] nLiYPzwq01E: Requested format is not available. Use --list-formats for a list of available formats"
-  },
   {
    "key": "youtube:coLt6CqIFYw",
    "source": "youtube Editclips-k2r",
@@ -2224,15 +1881,355 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:1ItCSEH1wmA",
+   "source": "youtube TaleTalker088",
+   "title": "This little part of my life is called \"Happiness.\" \ud83e\udd7a\u263a\ufe0f",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=1ItCSEH1wmA",
+   "at": "2026-11-28T20:31:43+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] 1ItCSEH1wmA: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:nu1UYWiejlQ",
+   "source": "youtube TaleTalker088",
+   "title": "\u201cAnything anybody else can do, you can do better.\u201d \u263a\ufe0f\ud83e\udd7a",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=nu1UYWiejlQ",
+   "at": "2026-11-28T20:32:18+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] nu1UYWiejlQ: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:102L-ssLKWc",
+   "source": "youtube YahBak",
+   "title": "\u201cThe Element Man Who Can Turn Into Any Substance.\u201d\u2620\ufe0f\ud83d\udd25 |Superman| #Trending #Shorts",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=102L-ssLKWc",
+   "at": "2026-11-28T20:32:51+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] 102L-ssLKWc: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:zw4tkVBE7X8",
+   "source": "youtube YahBak",
+   "title": "\u201cAn elegant gentleman assassin who follows the rules.\u201d\u2620\ufe0f\ud83d\udd25 | Most Dangerous Game | #Trending #Shorts",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=zw4tkVBE7X8",
+   "at": "2026-11-28T20:33:25+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] zw4tkVBE7X8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:A7KXjMF58cs",
+   "source": "youtube sippymemes",
+   "title": "mr.beast just be doing anything \ud83d\ude2d\ud83d\udc94",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=A7KXjMF58cs",
+   "at": "2026-11-28T20:33:57+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] A7KXjMF58cs: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:nLiYPzwq01E",
+   "source": "youtube sippymemes",
+   "title": "how did they graduate high school \ud83d\ude4f",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=nLiYPzwq01E",
+   "at": "2026-11-28T20:34:28+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] nLiYPzwq01E: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:coLt6CqIFYw",
+   "source": "youtube Editclips-k2r",
+   "title": "He got superhuman senses\ud83d\udc80\ud83d\udd25 | Daredevil (2003) | Song - RAYA (slowed) | #marvel #edit #shorts",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=coLt6CqIFYw",
+   "at": "2026-11-28T20:35:02+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] coLt6CqIFYw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:KD_oE27ER28",
+   "source": "youtube Editclips-k2r",
+   "title": "Am Both\ud83d\udd25\ud83d\udc80 | Spiderman brand new day | Song - RAYA (slowed) | #marvel #edit #shorts",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=KD_oE27ER28",
+   "at": "2026-11-28T20:35:34+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] KD_oE27ER28: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:okBoq08tX3I",
+   "source": "youtube Armanyt89",
+   "title": "She Came Back For Him..\ud83e\udd7a\u2764\ufe0f\" | The Magic Roads | Headlights ( feat. KIDDO) #shorts #kindness #magic",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=okBoq08tX3I",
+   "at": "2026-11-28T20:36:02+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] okBoq08tX3I: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:8UMfWghyBz4",
+   "source": "youtube Armanyt89",
+   "title": "Pure Sister's Love..\ud83e\udd7a\u2764\ufe0f\" | Frozen Edit | Headlights ( feat. KIDDO) #shorts #kindness #frozen",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=8UMfWghyBz4",
+   "at": "2026-11-28T20:36:37+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] 8UMfWghyBz4: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:ULAnEBcNV7o",
+   "source": "youtube CLIPSEDIT.88",
+   "title": "\"This is our Future BTW!\" - I, Robot Edit | Washing Machine Heart (Slowed & Reverb) #shorts #fyp",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ULAnEBcNV7o",
+   "at": "2026-11-28T20:37:12+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] ULAnEBcNV7o: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:p6uIU6RKAC0",
+   "source": "youtube CLIPSEDIT.88",
+   "title": "\"The Creator... \ud83d\uddff\" - Stan Lee Edit | Undress Rehearsal (Hardtekk - Slowed) #shorts #fyp",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=p6uIU6RKAC0",
+   "at": "2026-11-28T20:37:45+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] p6uIU6RKAC0: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:reQuVIGjCgw",
+   "source": "youtube FireflyEdtx",
+   "title": "\"He Passed As Human\" | Kingsman: The Secret Service | Hymn For The Weekend - Coldplay #edit #shorts",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=reQuVIGjCgw",
+   "at": "2026-11-28T20:38:14+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] reQuVIGjCgw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:PNWiInXEXWc",
+   "source": "youtube FireflyEdtx",
+   "title": "\"He Lost His Best Friend\" | Flashpoint | Hymn For The Weekend - Coldplay #edit #shorts",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=PNWiInXEXWc",
+   "at": "2026-11-28T20:38:45+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] PNWiInXEXWc: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:JxuOilOHRF0",
+   "source": "youtube xCROSSx3",
+   "title": "\"Bro can literally fly\" - Hulk | MONTAGEM ROYAL - NUEKI (Slowed)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=JxuOilOHRF0",
+   "at": "2026-11-28T20:39:13+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] JxuOilOHRF0: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:Bb2XLTQGZKs",
+   "source": "youtube xCROSSx3",
+   "title": "\"This was the part of his training\" - Kurt Sloane | SEM CONTROLE (Slowed)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=Bb2XLTQGZKs",
+   "at": "2026-11-28T20:39:47+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] Bb2XLTQGZKs: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:JhffeNS2EnA",
+   "source": "youtube Maqurak",
+   "title": "\"Fought Terminator at this age\ud83d\udc80\" | Sarah Connor | MONTAGEM AHORA - NUEKI",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=JhffeNS2EnA",
+   "at": "2026-11-28T20:40:21+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] JhffeNS2EnA: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:NDnBt7INDGI",
+   "source": "youtube Maqurak",
+   "title": "\"The Gangster Trapped The Killer\ud83d\udc80\" | Don Lee | House of Memories - Panic! At The Disco",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=NDnBt7INDGI",
+   "at": "2026-11-28T20:40:49+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] NDnBt7INDGI: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:C8ujT5hk7ks",
+   "source": "youtube Ardan-editzz",
+   "title": "AURA OF RED BULL \u2620\ufe0f\ud83d\udd25 | The Energy That Never Stops \ud83d\udc51 | #redbull #shorts #trending",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=C8ujT5hk7ks",
+   "at": "2026-11-28T20:41:17+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] C8ujT5hk7ks: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:ElyDAq9bS60",
+   "source": "youtube Ardan-editzz",
+   "title": "AURA OF RED BULL PART 4 \u2620\ufe0f\ud83d\udd25 | The World Runs on Its Energy \ud83d\udc51 | #redbull #shorts #trending",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ElyDAq9bS60",
+   "at": "2026-11-28T20:41:50+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] ElyDAq9bS60: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:RkAkDnZ3qDw",
+   "source": "youtube buschx_ae",
+   "title": "Spider-Man headbops \ud83d\ude42\u200d\u2195\ufe0f // \ud83c\udfb5Song: MONTAGEM COZES ABECE (Vocal Remix) - Scythermane // #spiderman",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=RkAkDnZ3qDw",
+   "at": "2026-11-28T20:42:26+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] RkAkDnZ3qDw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:i7Ige_Olwho",
+   "source": "youtube buschx_ae",
+   "title": "TASM Gwen Stacy is better // Presets in bio // #spiderman #marvel #edit #gwenstacy",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=i7Ige_Olwho",
+   "at": "2026-11-28T20:42:50+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] i7Ige_Olwho: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:ROK3Zr80FXQ",
+   "source": "youtube Avexnedit",
+   "title": "\"he's him?\" - Han's Rx-7 Edit | Six days (Remix)",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ROK3Zr80FXQ",
+   "at": "2026-11-28T20:43:17+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] ROK3Zr80FXQ: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:9vhRntOYTVE",
+   "source": "youtube Avexnedit",
+   "title": "\"not today \"- Mercedes edit | SEM DEMORA",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=9vhRntOYTVE",
+   "at": "2026-11-28T20:43:56+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] 9vhRntOYTVE: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:cnMT5ibXIj8",
+   "source": "youtube real_neox-EDITS",
+   "title": "' When Cap picked up Mjolnir \ud83d\udd25\ud83d\udc80\"- | Captain America- Edit",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=cnMT5ibXIj8",
+   "at": "2026-11-28T20:44:29+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] cnMT5ibXIj8: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "youtube:bvyLscExeG4",
+   "source": "youtube real_neox-EDITS",
+   "title": "' The Return of Captain America \ud83d\udd25\"- | Captain America Edit | #captainamerica #edit",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=bvyLscExeG4",
+   "at": "2026-11-28T20:45:00+00:00",
+   "status": "failed",
+   "package": "",
+   "results": [],
+   "detail": "ERROR: [youtube] bvyLscExeG4: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
+  },
+  {
+   "key": "tiktok:7713123241765686541",
+   "source": "tiktok mossgleam",
+   "title": "Did You Notice That Sauron Might Have Actually Died While Forging the...",
+   "kind": "video",
+   "url": "https://www.tiktok.com/@mossgleam/video/7713123241765686541",
+   "at": "2026-11-28T20:45:34+00:00",
+   "status": "posted",
+   "package": "20261128-2046-28c9bb",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgTJWVrRXDh/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1125063330348157",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-11-28T18:30:57+00:00",
+ "last_run": "2026-11-28T20:31:42+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
   "thorindoomsdaytrakellaslowedtrendingshorts",
   "thebesteducationcomesfromparents",
   "hestonightsguesthecanteatintherestaurant",
-  "imalwaysgettingmuggedimustlookrich"
+  "imalwaysgettingmuggedimustlookrich",
+  "didyounoticethatsauronmighthaveactuallydiedwhile"
  ]
 }
