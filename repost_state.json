@@ -345,15 +345,11 @@
    "youtube:m6_P3BX6XAc",
    "youtube:tsRZriRnI14",
    "youtube:j8KzCYt-468",
-   "youtube:4hzjvUMZeok"
+   "youtube:4hzjvUMZeok",
+   "youtube:nxbUrkz7nuM"
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-26T06:30:58+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-26T08:30:58+00:00",
    "ok": true,
@@ -498,21 +494,14 @@
    "at": "2026-11-28T16:31:02+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-11-28T18:30:57+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:KD_oE27ER28",
-   "source": "youtube Editclips-k2r",
-   "title": "Am Both\ud83d\udd25\ud83d\udc80 | Spiderman brand new day | Song - RAYA (slowed) | #marvel #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=KD_oE27ER28",
-   "at": "2026-11-26T16:32:02+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] KD_oE27ER28: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:okBoq08tX3I",
    "source": "youtube Armanyt89",
@@ -2208,14 +2197,42 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:nxbUrkz7nuM",
+   "source": "youtube TaleTalker088",
+   "title": "\"I'm always getting mugged. I must look rich.\" \ud83d\ude02\ud83d\ude05",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=nxbUrkz7nuM",
+   "at": "2026-11-28T18:30:59+00:00",
+   "status": "posted",
+   "package": "20261128-1832-439b6b",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgS5-5busH1/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/3013768148981302",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-11-28T16:31:02+00:00",
+ "last_run": "2026-11-28T18:30:57+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
   "thorindoomsdaytrakellaslowedtrendingshorts",
   "thebesteducationcomesfromparents",
-  "hestonightsguesthecanteatintherestaurant"
+  "hestonightsguesthecanteatintherestaurant",
+  "imalwaysgettingmuggedimustlookrich"
  ]
 }
