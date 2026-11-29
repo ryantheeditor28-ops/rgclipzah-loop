@@ -350,18 +350,14 @@
    "youtube:1ItCSEH1wmA",
    "youtube:nu1UYWiejlQ",
    "youtube:LLp1sS_ZjA8",
-   "youtube:KJEUnx-lrYY"
+   "youtube:KJEUnx-lrYY",
+   "youtube:ylNpxGB08uU"
   ],
   "bf607df4": [
    "tiktok:7713123241765686541"
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-26T18:31:43+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video), 28 failed"
-  },
   {
    "at": "2026-11-26T20:31:23+00:00",
    "ok": true,
@@ -506,21 +502,14 @@
    "at": "2026-11-29T07:07:08+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-11-29T16:53:55+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:ULAnEBcNV7o",
-   "source": "youtube CLIPSEDIT.88",
-   "title": "\"This is our Future BTW!\" - I, Robot Edit | Washing Machine Heart (Slowed & Reverb) #shorts #fyp",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=ULAnEBcNV7o",
-   "at": "2026-11-26T18:36:34+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] ULAnEBcNV7o: Requested format is not available. Use --list-formats for a list of available formats"
-  },
   {
    "key": "youtube:_xMmn18oWEE",
    "source": "youtube CLIPSEDIT.88",
@@ -2284,9 +2273,36 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:ylNpxGB08uU",
+   "source": "youtube TaleTalker088",
+   "title": "Homie vs. a troublemaking ghost. \ud83d\ude02\ud83d\udc80",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=ylNpxGB08uU",
+   "at": "2026-11-29T16:53:57+00:00",
+   "status": "posted",
+   "package": "20261129-1654-0abc85",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgVTnXzhvc-/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1158517016570505",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-11-29T07:07:08+00:00",
+ "last_run": "2026-11-29T16:53:55+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2298,6 +2314,7 @@
   "thislittlepartofmylifeiscalledhappiness",
   "anythinganybodyelsecandoyoucandobetter",
   "hisstrengthhasneverneededanexplanation",
-  "hestherudestwaiteriveeverseen"
+  "hestherudestwaiteriveeverseen",
+  "homievsatroublemakingghost"
  ]
 }
