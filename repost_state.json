@@ -347,18 +347,14 @@
    "youtube:j8KzCYt-468",
    "youtube:4hzjvUMZeok",
    "youtube:nxbUrkz7nuM",
-   "youtube:1ItCSEH1wmA"
+   "youtube:1ItCSEH1wmA",
+   "youtube:nu1UYWiejlQ"
   ],
   "bf607df4": [
    "tiktok:7713123241765686541"
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-26T12:31:06+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-26T14:30:59+00:00",
    "ok": true,
@@ -503,21 +499,14 @@
    "at": "2026-11-28T23:01:06+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-11-29T01:01:32+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:KD_oE27ER28",
-   "source": "youtube Editclips-k2r",
-   "title": "Am Both\ud83d\udd25\ud83d\udc80 | Spiderman brand new day | Song - RAYA (slowed) | #marvel #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=KD_oE27ER28",
-   "at": "2026-11-26T18:35:27+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] KD_oE27ER28: Requested format is not available. Use --list-formats for a list of available formats"
-  },
   {
    "key": "youtube:okBoq08tX3I",
    "source": "youtube Armanyt89",
@@ -2236,9 +2225,36 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:nu1UYWiejlQ",
+   "source": "youtube TaleTalker088",
+   "title": "\u201cAnything anybody else can do, you can do better.\u201d \u263a\ufe0f\ud83e\udd7a",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=nu1UYWiejlQ",
+   "at": "2026-11-29T01:01:34+00:00",
+   "status": "posted",
+   "package": "20261129-0102-f48971",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgTmp84Te1A/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1134707196083399",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-11-28T23:01:06+00:00",
+ "last_run": "2026-11-29T01:01:32+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2247,6 +2263,7 @@
   "hestonightsguesthecanteatintherestaurant",
   "imalwaysgettingmuggedimustlookrich",
   "didyounoticethatsauronmighthaveactuallydiedwhile",
-  "thislittlepartofmylifeiscalledhappiness"
+  "thislittlepartofmylifeiscalledhappiness",
+  "anythinganybodyelsecandoyoucandobetter"
  ]
 }
