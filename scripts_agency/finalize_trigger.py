@@ -34,7 +34,7 @@ GH = r"C:\Program Files\GitHub CLI\gh.exe"
 REPO = "ryantheeditor28-ops/rgclipzah-loop"
 WORKFLOW = "loop.yml"
 BRANCH = "master"
-JOB_TITLE = "RGCIPZAH loop"
+JOB_TITLE = "RGCIPZAH"
 
 DISPATCH_URL = (f"https://api.github.com/repos/{REPO}"
                 f"/actions/workflows/{WORKFLOW}/dispatches")
@@ -48,7 +48,6 @@ CRON_API = "https://api.cron-job.org"
 # ("7 * * * *"), so the two never land in the same minute and the
 # concurrency group + due-gate guarantee a single post per slot.
 TRIGGER_MINUTE = int(os.environ.get("CRONJOB_MINUTE", "0"))
-EVERY_HOUR = list(range(24))
 
 
 def read_secret(name: str) -> str:
@@ -56,6 +55,8 @@ def read_secret(name: str) -> str:
     env_name = name.upper()
     if os.environ.get(env_name):
         return os.environ[env_name].strip()
+    if env_name == "GITHUB_TRIGGER_TOKEN":
+        env_name = "TRIGGER_PAT"
     path = SECRETS / f"{name}.txt"
     if path.exists():
         value = path.read_text(encoding="utf-8").strip()
@@ -102,7 +103,7 @@ def job_definition(pat: str) -> dict:
         "schedule": {
             "timezone": "UTC",
             "expiresAt": 0,
-            "hours": EVERY_HOUR,
+            "hours": [-1],
             "minutes": [TRIGGER_MINUTE],
             "mdays": [-1],
             "months": [-1],
@@ -251,7 +252,8 @@ def main() -> int:
         if api_key:
             set_repo_secret("CRONJOB_API_KEY", api_key)
         if pat:
-            set_repo_secret("GITHUB_TRIGGER_TOKEN", pat)
+            # GitHub reserves the GITHUB_ prefix for its own secrets.
+            set_repo_secret("TRIGGER_PAT", pat)
 
     print("\n=== 4. clean up ===")
     if not args.check:

@@ -31,7 +31,7 @@ Both tokens are read from the environment and are never written to disk:
 
   CRONJOB_API_KEY       cron-job.org API key (Console -> Settings). Needs
                         access to create/update jobs.
-  GITHUB_TRIGGER_TOKEN  fine-grained PAT with Actions: Read and write on
+  TRIGGER_PAT           fine-grained PAT with Actions: Read and write on
                         ryantheeditor28-ops/rgclipzah-loop ONLY. It is
                         stored inside the cron-job.org job definition,
                         which is why it must be narrowly scoped - never
@@ -57,15 +57,21 @@ WORKER_REPO = os.environ.get("WORKER_REPO", "ryantheeditor28-ops/rgclipzah-loop"
 WORKER_WORKFLOW = os.environ.get("WORKER_WORKFLOW", "loop.yml")
 WORKER_REF = os.environ.get("WORKER_REF", "master")
 
-JOB_TITLE = os.environ.get("CRONJOB_TITLE", "RGCIPZAH loop")
+JOB_TITLE = os.environ.get("CRONJOB_TITLE", "RGCIPZAH")
 DISPATCH_URL = (
     f"https://api.github.com/repos/{WORKER_REPO}"
     f"/actions/workflows/{WORKER_WORKFLOW}/dispatches"
 )
 
 # cron-job.org JobSchedule semantics: -1 means "every" for that field.
-EVERY_2H_HOURS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
-TRIGGER_MINUTE = int(os.environ.get("CRONJOB_MINUTE", "7"))
+# Hourly at minute 0, UTC. The workflow's own due-gate then posts every
+# other hour, so the visible cadence is one post every 2 hours with an
+# exact 2h gap.
+#
+# Minute 0 is deliberately opposite the GitHub `on: schedule` backstop
+# ("7 * * * *"), so the two never land in the same minute and the
+# concurrency group + due-gate guarantee a single post per slot.
+TRIGGER_MINUTE = int(os.environ.get("CRONJOB_MINUTE", "0"))
 
 REQUEST_METHOD_POST = 1
 
@@ -110,7 +116,7 @@ def job_definition(pat: str) -> dict:
         "schedule": {
             "timezone": "UTC",
             "expiresAt": 0,
-            "hours": EVERY_2H_HOURS,
+            "hours": [-1],
             "minutes": [TRIGGER_MINUTE],
             "mdays": [-1],
             "months": [-1],
@@ -198,9 +204,9 @@ def main() -> int:
             print("  next predicted:", hbody.get("predictions"))
         return 0
 
-    pat = os.environ.get("GITHUB_TRIGGER_TOKEN", "").strip()
+    pat = os.environ.get("TRIGGER_PAT", "").strip()
     if not pat:
-        print("GITHUB_TRIGGER_TOKEN is not set (fine-grained PAT, "
+        print("TRIGGER_PAT is not set (fine-grained PAT, "
               "Actions: read+write on rgclipzah-loop only)")
         return 1
 
@@ -223,7 +229,7 @@ def main() -> int:
     print(f"  url     : {DISPATCH_URL}")
     print(f"  method  : POST")
     print(f"  body    : {json.dumps({'ref': WORKER_REF})}")
-    print(f"  schedule: UTC, every even hour at minute {TRIGGER_MINUTE}")
+    print(f"  schedule: UTC, every hour at minute {TRIGGER_MINUTE}")
     return 0
 
 

@@ -49,7 +49,16 @@ ISSUE_LABEL = "watchdog"
 
 LOOP_WORKFLOW = os.environ.get("WATCHDOG_WORKFLOW", "loop.yml")
 BRANCH = os.environ.get("WATCHDOG_BRANCH", "master")
-CRONJOB_TITLE = os.environ.get("CRONJOB_TITLE", "RGCIPZAH loop")
+CRONJOB_TITLE = os.environ.get("CRONJOB_TITLE", "RGCIPZAH")
+# The PAT stored inside the cron-job.org job. cron-job.org reads it from
+# its own job definition, so it never expires on GitHub's side - but a
+# PAT with a 30-day expiry DOES die, and when it does the job starts
+# failing. If the watchdog has the same PAT it can rebuild the job with a
+# fresh one instead of letting the feed go quiet.
+#
+# Named TRIGGER_PAT, not GITHUB_*: GitHub refuses to create a secret
+# whose name starts with GITHUB_.
+CRONJOB_PAT = os.environ.get("TRIGGER_PAT", "").strip()
 
 
 # ----------------------------------------------------------------- helpers
@@ -172,6 +181,11 @@ def repair_cronjob(api_key: str, pat: str) -> list[str]:
     that expired is the most likely cause and it is invisible until the
     feed stops entirely.
 
+    When the watchdog holds a PAT (TRIGGER_PAT), it also keeps the job's
+    stored Authorization header in sync with it. That is what makes a
+    token swap self-healing: change the repo secret and the next watchdog
+    run pushes the new token into the cron job - no console login needed.
+
     Returns a list of problems found (empty when the job is healthy).
     """
     sys.path.insert(0, str(ROOT / "scripts_agency"))
@@ -187,7 +201,7 @@ def repair_cronjob(api_key: str, pat: str) -> list[str]:
     if not job_id:
         if not pat:
             problems.append("the cron-job.org job is missing and there is no "
-                            "GITHUB_TRIGGER_TOKEN to rebuild it with")
+                            "TRIGGER_PAT to rebuild it with")
         else:
             status, body = cron_api("PUT", "/jobs", api_key, {"job": job_definition(pat)})
             print(f"  cron-job.org job was missing - created (HTTP {status})")
@@ -197,6 +211,7 @@ def repair_cronjob(api_key: str, pat: str) -> list[str]:
 
     status, body = cron_api("GET", f"/jobs/{job_id}", api_key)
     details = (body or {}).get("jobDetails") if isinstance(body, dict) else None
+
     if details and not details.get("enabled", True):
         if pat:
             status, body = cron_api("PATCH", f"/jobs/{job_id}", api_key,
@@ -206,9 +221,30 @@ def repair_cronjob(api_key: str, pat: str) -> list[str]:
                 problems.append(f"could not re-enable the cron-job.org job: HTTP {status}")
         else:
             problems.append("the cron-job.org job is disabled and there is no "
-                            "GITHUB_TRIGGER_TOKEN to rebuild it with")
+                            "TRIGGER_PAT to rebuild it with")
     else:
         print(f"  cron-job.org job {job_id} is enabled")
+
+    # Keep the PAT inside the job in sync with the one the watchdog holds.
+    # A stale PAT there is exactly what kills the feed.
+    if details and pat:
+        headers = (details.get("extendedData", {}) or {}).get("headers", {}) or {}
+        current = headers.get("Authorization", "").replace("Bearer ", "").strip()
+        if current != pat:
+            status, body = cron_api(
+                "PATCH", f"/jobs/{job_id}", api_key,
+                {"job": {"extendedData": {
+                    "headers": {
+                        "Authorization": f"Bearer {pat}",
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json",
+                    },
+                    "body": json.dumps({"ref": BRANCH}),
+                }}},
+            )
+            print(f"  cron-job.org job {job_id}: PAT updated (HTTP {status})")
+            if status not in (200, 201):
+                problems.append(f"could not update the PAT in the cron job: HTTP {status}")
 
     # a run of failures means the PAT inside the job is dead
     hstatus, hbody = cron_api("GET", f"/jobs/{job_id}/history", api_key)
@@ -231,7 +267,7 @@ def main() -> int:
     repo = os.environ.get("GH_REPO", "ryantheeditor28-ops/rgclipzah-loop")
     token = os.environ.get("GH_TOKEN", "").strip()
     api_key = os.environ.get("CRONJOB_API_KEY", "").strip()
-    pat = os.environ.get("GITHUB_TRIGGER_TOKEN", "").strip()
+    pat = os.environ.get("TRIGGER_PAT", "").strip()
 
     try:
         state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
