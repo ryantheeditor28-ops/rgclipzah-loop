@@ -2,6 +2,18 @@
  "config": {
   "sources": [
    {
+    "id": "9425298e",
+    "kind": "youtube",
+    "url": "https://www.youtube.com/channel/UCbBFrlkYfMyRXelvmfEL1zw/videos",
+    "ident": "UCbBFrlkYfMyRXelvmfEL1zw",
+    "enabled": true,
+    "max_per_run": 2,
+    "min_score": 100,
+    "edit": true,
+    "split": true,
+    "split_max": 12
+   },
+   {
     "id": "227ffa39",
     "kind": "youtube",
     "url": "https://www.youtube.com/channel/UCugohF5DGk6ScaY_4MJKLOg/shorts",
@@ -236,16 +248,6 @@
     "kind": "tiktok",
     "url": "https://www.tiktok.com/@dailyclips.gg98",
     "ident": "dailyclips.gg98",
-    "enabled": true,
-    "max_per_run": 2,
-    "min_score": 100,
-    "edit": true
-   },
-   {
-    "id": "9425298e",
-    "kind": "youtube",
-    "url": "https://www.youtube.com/channel/UCbBFrlkYfMyRXelvmfEL1zw/shorts",
-    "ident": "UCbBFrlkYfMyRXelvmfEL1zw",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
