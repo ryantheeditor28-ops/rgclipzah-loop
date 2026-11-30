@@ -351,18 +351,14 @@
    "youtube:nu1UYWiejlQ",
    "youtube:LLp1sS_ZjA8",
    "youtube:KJEUnx-lrYY",
-   "youtube:ylNpxGB08uU"
+   "youtube:ylNpxGB08uU",
+   "youtube:o3smlsej1J4"
   ],
   "bf607df4": [
    "tiktok:7713123241765686541"
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-26T20:31:23+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video), 28 failed"
-  },
   {
    "at": "2026-11-26T22:30:52+00:00",
    "ok": true,
@@ -507,21 +503,14 @@
    "at": "2026-11-29T16:53:55+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-11-29T23:58:39+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:_xMmn18oWEE",
-   "source": "youtube CLIPSEDIT.88",
-   "title": "\"My Wife Loves YOU!\" - Loki Edit | Undress Rehearsal (Hardtekk - Slowed) #shorts #edit #viral #fyp",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=_xMmn18oWEE",
-   "at": "2026-11-26T18:36:59+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] _xMmn18oWEE: Requested format is not available. Use --list-formats for a list of available formats"
-  },
   {
    "key": "youtube:reQuVIGjCgw",
    "source": "youtube FireflyEdtx",
@@ -2300,9 +2289,36 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:o3smlsej1J4",
+   "source": "youtube TaleTalker088",
+   "title": "Is it better to be loved or feared? \u263a\ufe0f\ud83e\udd7a",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=o3smlsej1J4",
+   "at": "2026-11-29T23:58:41+00:00",
+   "status": "posted",
+   "package": "20261129-2359-3e7f1c",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgWEQg_STdx/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1960323055377335",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-11-29T16:53:55+00:00",
+ "last_run": "2026-11-29T23:58:39+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2315,6 +2331,7 @@
   "anythinganybodyelsecandoyoucandobetter",
   "hisstrengthhasneverneededanexplanation",
   "hestherudestwaiteriveeverseen",
-  "homievsatroublemakingghost"
+  "homievsatroublemakingghost",
+  "isitbettertobelovedorfeared"
  ]
 }
