@@ -563,8 +563,10 @@ def _download_split(item: dict, source: dict, state: dict) -> dict:
         return {"file": None, "trim": None, "index": used, "bounds": None, "why": why}
     segments = longclip.detect_segments(full)
     if not segments:
-        return {"file": None, "trim": None, "index": used, "bounds": None,
-                "why": "no usable scenes found in the compilation"}
+        # scene detection found nothing usable - fall back to the head of
+        # the video so the post still goes out
+        log(f"repost: no scenes found in {key}, using the first 58s instead")
+        segments = [(0.0, 58.0)]
     cache[key] = [list(s) for s in segments]
     if used >= len(segments):
         _mark_seen(state, source["id"], key + "#!")
