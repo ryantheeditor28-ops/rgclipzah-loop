@@ -3,16 +3,16 @@ name: RGCIPZAH repost loop
 # GitHub's cron scheduler is dropping ~99% of this account's scheduled runs
 # (a public probe repo with a 5-minute cron fired once in 10.5 hours), so
 # `on: schedule` cannot carry the cadence on its own. The cadence comes from
-# cron-job.org, which POSTs to this workflow's dispatch endpoint every 2
-# hours.
+# cron-job.org, which POSTs to this workflow's dispatch endpoint.
 #
-# The schedule below is a backstop on the SAME grid (every even hour, minute
-# 7, UTC) so that if cron-job.org is down, GitHub's own cron can still fire
-# the slot - and because both land on the same minute, the due-gate plus the
-# concurrency group guarantee only one post per slot.
+# The schedule below is a backstop. It fires every hour at minute 7 UTC -
+# deliberately the opposite minute to the cron-job.org slot, so that while
+# cron-job.org is healthy the backstop always lands less than the post gap
+# after the last post and the due-gate skips it. If cron-job.org dies, the
+# backstop starts carrying the feed on its own, one post per slot.
 on:
   schedule:
-    - cron: "7 */2 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 # never let two cycles overlap; state is committed back after each run

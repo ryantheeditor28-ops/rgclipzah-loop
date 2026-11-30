@@ -1,0 +1,43 @@
+name: RGCIPZAH watchdog
+
+# The feed has to survive with nobody watching it, so something has to notice
+# when it stops and put it back together. This runs on GitHub's own schedule
+# (which is slow and unreliable on this account - that is why cron-job.org is
+# the real trigger) and does three things:
+#
+#   * dispatches the repost loop when the feed is late
+#   * opens a GitHub issue when the feed stays silent - the repo owner gets
+#     an email for a new issue, so a dead feed is not silent
+#   * re-enables the cron-job.org job if it was auto-disabled after 25
+#     consecutive failures (a dead PAT is the most likely cause)
+#
+# It shares the repost loop's concurrency group, so it never overlaps a post.
+on:
+  schedule:
+    # hourly. GitHub queues these heavily on this account, but a queued run
+    # still lands eventually, and the due-gate keeps it from double-posting.
+    - cron: "11 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: rgclipzah-loop
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the feed, repair it, raise an issue if it is dead
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+        run: python scripts_agency/watchdog.py
