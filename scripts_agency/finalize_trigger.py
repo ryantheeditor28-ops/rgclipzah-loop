@@ -40,10 +40,15 @@ DISPATCH_URL = (f"https://api.github.com/repos/{REPO}"
                 f"/actions/workflows/{WORKFLOW}/dispatches")
 CRON_API = "https://api.cron-job.org"
 
-# every 10 minutes of every hour, UTC. The workflow's due-gate decides
-# whether a cycle actually posts, so this can fire as often as we like.
+# Hourly at minute 0, UTC - the grid the live job already uses. The
+# workflow's own due-gate then posts every other hour, so the visible
+# cadence is one post every 2 hours with an exact 2h gap.
+#
+# Minute 0 is deliberately opposite the GitHub `on: schedule` backstop
+# ("7 * * * *"), so the two never land in the same minute and the
+# concurrency group + due-gate guarantee a single post per slot.
+TRIGGER_MINUTE = int(os.environ.get("CRONJOB_MINUTE", "0"))
 EVERY_HOUR = list(range(24))
-EVERY_10_MIN = [0, 10, 20, 30, 40, 50]
 
 
 def read_secret(name: str) -> str:
@@ -98,7 +103,7 @@ def job_definition(pat: str) -> dict:
             "timezone": "UTC",
             "expiresAt": 0,
             "hours": EVERY_HOUR,
-            "minutes": EVERY_10_MIN,
+            "minutes": [TRIGGER_MINUTE],
             "mdays": [-1],
             "months": [-1],
             "wdays": [-1],
