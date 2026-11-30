@@ -2,6 +2,14 @@
 
 Usage:
     python scripts_agency/add_source.py <profile-url> [--disable] [--per-run N]
+    python scripts_agency/add_source.py <youtube-url> --tab videos --split
+
+Options:
+    --tab videos|shorts   which channel tab to point at (default: /shorts)
+    --split               the channel posts compilation videos: each post is
+                          one scene cut out of a long upload
+    --split-max N         how many scenes to take from one compilation
+    --no-split            turn split mode back off
 
 The source id is derived the same way agency/repost.py derives it:
 sha1("<kind>:<ident>")[:8]. Re-running with a URL that is already in the
@@ -63,6 +71,12 @@ def resolve_youtube_channel(url: str) -> tuple[str, str] | None:
     return channel_id, f"https://www.youtube.com/channel/{channel_id}"
 
 
+def _tab_suffix(url: str) -> str:
+    """Which channel tab a source points at: /videos, /shorts or the root."""
+    m = re.search(r"youtube\.com/(?:channel/[^/]+|@[^/]+)/(videos|shorts|streams|live)", url)
+    return f"/{m.group(1)}" if m else ""
+
+
 def prune_duplicate_youtube(sources: list[dict], state: dict) -> list[dict]:
     """Collapse YouTube sources that point at the same channel.
 
@@ -108,7 +122,10 @@ def prune_duplicate_youtube(sources: list[dict], state: dict) -> list[dict]:
             id_map[old_id] = new_id
         src["ident"] = channel_id
         src["id"] = new_id
-        src["url"] = f"https://www.youtube.com/channel/{channel_id}/shorts"
+        # keep the tab the source already points at - /videos and /shorts are
+        # different content on the same channel
+        tab = _tab_suffix(src.get("url", "")) or "/shorts"
+        src["url"] = f"https://www.youtube.com/channel/{channel_id}{tab}"
         by_channel[channel_id] = src
         keep.append(src)
 
@@ -142,6 +159,15 @@ def main() -> int:
     per_run = 2
     if "--per-run" in sys.argv:
         per_run = int(sys.argv[sys.argv.index("--per-run") + 1])
+    # which channel tab to point at: /videos (long uploads) or /shorts
+    tab = ""
+    if "--tab" in sys.argv:
+        tab = "/" + sys.argv[sys.argv.index("--tab") + 1].strip("/")
+    # a compilation source posts one scene per cycle instead of whole videos
+    split = "--split" in sys.argv
+    split_max = 12
+    if "--split-max" in sys.argv:
+        split_max = int(sys.argv[sys.argv.index("--split-max") + 1])
 
     kind, ident = parse_source(url)
     if not kind:
@@ -154,29 +180,32 @@ def main() -> int:
             channel_id, channel_url = resolved
             print(f"resolved {url} -> {channel_id}")
             ident = channel_id
-            # every other YouTube source in this project is a /shorts tab,
-            # and the edit pipeline plus IG/FB reels are short-form
-            url = f"{channel_url}/shorts"
+            tab = tab or _tab_suffix(url) or "/shorts"
+            url = f"{channel_url}{tab}"
 
     sid = hashlib.sha1(f"{kind}:{ident}".encode()).hexdigest()[:8]
     state = json.loads(STATE.read_text(encoding="utf-8"))
     sources = state.setdefault("config", {}).setdefault("sources", [])
 
+    entry = {
+        "kind": kind, "url": url, "ident": ident,
+        "enabled": enabled, "max_per_run": per_run,
+        "min_score": 100, "edit": True,
+    }
+    if split:
+        entry["split"] = True
+        entry["split_max"] = split_max
+
     for existing in sources:
         if existing.get("id") == sid or existing.get("url") == url:
-            existing.update({
-                "kind": kind, "url": url, "ident": ident,
-                "enabled": enabled, "max_per_run": per_run,
-                "min_score": 100, "edit": True,
-            })
+            existing.update(entry)
+            if "--no-split" in sys.argv:
+                existing.pop("split", None)
+                existing.pop("split_max", None)
             print(f"updated existing source {existing.get('ident')!r} (id {sid})")
             break
     else:
-        sources.append({
-            "id": sid, "kind": kind, "url": url, "ident": ident,
-            "enabled": enabled, "max_per_run": per_run,
-            "min_score": 100, "edit": True,
-        })
+        sources.append({**entry, "id": sid})
         print(f"added source {ident!r} (kind {kind}, id {sid})")
 
     print("pruning duplicate youtube sources...")

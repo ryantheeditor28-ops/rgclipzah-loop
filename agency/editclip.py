@@ -85,11 +85,16 @@ def _audio_is_silent(src: Path) -> bool:
     return m.group(1) == "-inf" or float(m.group(1)) < -70.0
 
 
-def render(src: Path, dst: Path, hook: str = "") -> Path | None:
+def render(src: Path, dst: Path, hook: str = "", trim: tuple[float, float] | None = None) -> Path | None:
     """Re-render src as a branded vertical clip. Returns dst or None.
 
     `hook` is accepted for call compatibility but no text is drawn on the
-    video anymore (owner request: no on-video text at all)."""
+    video anymore (owner request: no on-video text at all).
+
+    `trim` is an optional (start_seconds, length_seconds) window: only that
+    part of the source is rendered. Long compilation videos are split into
+    individual windows this way, so each post is a short-form clip.
+    """
     src = Path(src).resolve()   # ffmpeg runs with cwd=job dir; inputs must be absolute
     dst = Path(dst).resolve()
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -124,6 +129,13 @@ def render(src: Path, dst: Path, hook: str = "") -> Path | None:
     # frame (without it, overlay would repeat one static frame forever).
     # Alpha factor multiplies the PNG's own alpha, so transparency is kept.
     inputs = ["-i", str(src)]
+    if trim:
+        # -ss and -t must both sit BEFORE -i: that makes them input options,
+        # so ffmpeg seeks to the window and reads only that much of the file.
+        # Put after -i they would be output options, and the later -t
+        # MAX_OUT_SEC would override the window length.
+        start, length = float(trim[0]), float(trim[1])
+        inputs = ["-ss", f"{start:.3f}", "-t", f"{length:.3f}", "-i", str(src)]
     parts = [chain]
     last = "b0"
     if bug:

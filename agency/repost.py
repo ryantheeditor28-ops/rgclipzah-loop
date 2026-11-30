@@ -38,6 +38,12 @@ UA = reddit_ingest.UA
 
 PLATFORMS = ("youtube", "tiktok", "instagram", "facebook", "x")
 
+# Title used for clips cut out of a compilation video. The real video titles
+# in those uploads are just episode numbers ("45", "44"), which would end up
+# in the caption. The owner wants no song name, no credit and no source
+# name in the post - so the scene gets a neutral title of its own.
+SPLIT_TITLE = "Movie Scene"
+
 _DEFAULTS = {
     "sources": [],
     "mode": "gate",
@@ -118,12 +124,20 @@ def normalize_config(raw: dict) -> dict:
             min_score = max(0, int(s.get("min_score", 100)))
         except (TypeError, ValueError):
             min_score = 100
-        sources.append({
+        entry = {
             "id": s.get("id") or hashlib.sha1(f"{kind}:{ident}".encode()).hexdigest()[:8],
             "kind": kind, "url": s["url"], "ident": ident,
             "enabled": s.get("enabled", True), "max_per_run": per_run, "min_score": min_score,
             "edit": bool(s.get("edit", True)),
-        })
+        }
+        # a compilation source posts one scene per cycle instead of whole videos
+        if s.get("split"):
+            entry["split"] = True
+            try:
+                entry["split_max"] = max(1, min(50, int(s.get("split_max", 12))))
+            except (TypeError, ValueError):
+                entry["split_max"] = 12
+        sources.append(entry)
     cfg["sources"] = sources
     return cfg
 
@@ -330,12 +344,12 @@ def discover(source: dict, cfg: dict) -> list[dict]:
 
 # ----------------------------------------------------------------- download
 
-def _download_video(page_url: str, out: Path) -> tuple[Path | None, str]:
+def _download_video(page_url: str, out: Path, max_height: int = 1080) -> tuple[Path | None, str]:
     """Fetch one post's video (+ its metadata json for the caption engine).
     Returns (file, failure reason)."""
     if out.exists() and out.stat().st_size > 50_000:
         return out, ""  # already on disk from an earlier attempt
-    res = _run_ytdlp(["-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4",
+    res = _run_ytdlp(["-f", f"bv*[height<={max_height}]+ba/b", "--merge-output-format", "mp4",
                       "--write-info-json", "--no-write-playlist-metafiles",
                       "-o", str(out), page_url],
                      timeout=1800)
@@ -366,14 +380,14 @@ def _enrich_from_info(item: dict, out: Path) -> None:
         log(f"repost: info.json parse failed for {item.get('key')}: {exc!r}")
 
 
-def _download(item: dict) -> tuple[Path | None, str]:
+def _download(item: dict, max_height: int = 1080) -> tuple[Path | None, str]:
     """Download the item's media. Returns (file, failure reason)."""
     WORK.mkdir(parents=True, exist_ok=True)
     safe = _safe_name(item["key"])
     if item["kind"] == "video":
         out = WORK / f"{safe}.mp4"
         f, why = _download_video(item.get("permalink") or item["url"] if item["key"].startswith("reddit:")
-                                 else item["url"], out)
+                                 else item["url"], out, max_height=max_height)
         if f:
             _enrich_from_info(item, out)
         return f, why
@@ -398,16 +412,25 @@ def _hook(title: str) -> str:
     return reddit_ingest._hook_from_title(title)
 
 
-def _edit_video(file: Path, item: dict) -> Path | None:
+def _edit_video(file: Path, item: dict, window: tuple[float, float] | None = None,
+                job_key: str | None = None) -> Path | None:
     """Re-render a downloaded video with the bundled editclip transformer:
     branded 1080x1920 edit (punch-in or blur layout + hook + brand bug +
     loudnorm). Self-contained: runs on this PC and on Actions runners alike.
-    Returns the edited clip, or None (reason in the logs)."""
+    Returns the edited clip, or None (reason in the logs).
+
+    `window` restricts the render to one (start, length) slice of the source
+    - used for compilation videos, where each post is a single scene cut out
+    of a long upload.
+
+    `job_key` names the working directory. Compilation videos need one
+    directory per scene, otherwise the second scene would find the first
+    one's source.mp4 already sitting there and reuse it."""
     from .config import ensure_dirs
     from . import editclip
 
     ensure_dirs()
-    safe = _safe_name(item["key"])
+    safe = _safe_name(job_key or item["key"])
     job = ROOT / "jobs" / f"repost-{safe}"
     (job / "edits").mkdir(parents=True, exist_ok=True)
     src = job / "source.mp4"
@@ -420,16 +443,138 @@ def _edit_video(file: Path, item: dict) -> Path | None:
             timeout=60).stdout.strip() or 0)
     except ValueError:
         dur = 0.0
+    start, end = (0.0, round(min(dur or 58.0, 58.0), 2))
+    if window:
+        start = float(window[0])
+        end = round(start + float(window[1]), 2)
     (job / "candidates.json").write_text(json.dumps({
         "source": str(src),
         "info": {"webpage_url": item.get("permalink") or item["url"], "title": item["title"],
                  "channel": item.get("author", ""), "uploader": item.get("author", ""),
                  "description": item.get("description", "")},
-        "candidates": [{"n": 1, "start": 0.0, "end": round(min(dur or 58.0, 58.0), 2),
+        "candidates": [{"n": 1, "start": start, "end": end,
                         "score": int(item.get("views") or 0), "peak": None,
                         "why": [f"rgclipzah edit of {item['key'].split(':', 1)[0]}"]}],
     }, indent=1), encoding="utf-8")
-    return editclip.render(src, job / "edits" / "clip_1.mp4", hook=_hook(item["title"]))
+    trim = (start, end - start) if window else None
+    return editclip.render(src, job / "edits" / "clip_1.mp4", hook=_hook(item["title"]), trim=trim)
+
+
+def _split_window(file: Path, item: dict, source: dict,
+                  state: dict) -> tuple[tuple[float, float] | None, str]:
+    """Pick the next scene window out of a long compilation video.
+
+    Returns ((start, length), "") on success or (None, reason) when the
+    video has no usable windows left.
+    """
+    from . import longclip
+
+    used = _split_used(state, source["id"], item["key"])
+    segments = longclip.detect_segments(file)
+    if not segments:
+        return None, "no usable scenes found in the compilation"
+    if used >= len(segments):
+        # every window has been posted - retire the video
+        _mark_seen(state, source["id"], item["key"] + "#!")
+        return None, f"all {len(segments)} scenes of this compilation have been posted"
+    start, length = segments[used]
+    log(f"repost: compilation {item['key']} -> scene {used + 1}/{len(segments)} "
+        f"({start:.0f}s + {length:.0f}s)")
+    return (start, length), ""
+
+
+def _ts(seconds: float) -> str:
+    """Seconds -> HH:MM:SS.mmm, the format yt-dlp wants for a section."""
+    total = max(0.0, float(seconds))
+    h = int(total // 3600)
+    m = int((total % 3600) // 60)
+    s = total % 60
+    return f"{h:02d}:{m:02d}:{s:06.3f}"
+
+
+def _download_section(page_url: str, out: Path, start: float,
+                      length: float) -> tuple[Path | None, str]:
+    """Fetch just one scene out of a long video.
+
+    yt-dlp's --download-sections asks ffmpeg for the byte range it needs,
+    so a 25-second scene out of an 8-minute upload costs about 3 MB
+    instead of the full 50 MB.
+    """
+    if out.exists() and out.stat().st_size > 50_000:
+        return out, ""
+    section = f"*{_ts(start)}-{_ts(start + length)}"
+    res = _run_ytdlp(["-f", "bv*[height<=720]+ba/b", "--merge-output-format", "mp4",
+                      "--write-info-json", "--no-write-playlist-metafiles",
+                      "--download-sections", section,
+                      "-o", str(out), page_url],
+                     timeout=900)
+    f = out if out.exists() else out.with_suffix(".mp4")
+    if res.returncode == 0 and f.exists() and f.stat().st_size > 50_000:
+        return f, ""
+    why = ((res.stderr or "").strip().splitlines() or ["yt-dlp returned nothing"])[-1][:200]
+    log(f"repost: section download failed: {why}", level="error")
+    return None, why
+
+
+def _download_split(item: dict, source: dict, state: dict) -> dict:
+    """Fetch a compilation video, or just the one scene we need from it.
+
+    The scene list is worked out once and cached in the state file, because
+    scene detection needs the whole file while every post needs only a
+    single scene. After the first post the download is a ~3 MB section
+    instead of the full 50 MB upload.
+
+    Returns a dict with:
+      file   - the downloaded media, or None on failure
+      trim   - the (start, length) window to render, or None when the
+               downloaded file already IS that window
+      index  - which scene of the compilation this is
+      bounds - (start, length) of the scene, for the log line
+      why    - failure reason
+    """
+    from . import longclip
+
+    WORK.mkdir(parents=True, exist_ok=True)
+    key = item["key"]
+    page = item.get("permalink") or item["url"]
+    used = _split_used(state, source["id"], key)
+    cache = state.setdefault("split_segments", {})
+    segments = cache.get(key)
+
+    if segments:
+        if used >= len(segments):
+            _mark_seen(state, source["id"], key + "#!")
+            return {"file": None, "trim": None, "index": used, "bounds": None,
+                    "why": f"all {len(segments)} scenes of this compilation have been posted"}
+        start, length = segments[used]
+        safe = _safe_name(f"{key}#{used}")
+        file, why = _download_section(page, WORK / f"{safe}.mp4", start, length)
+        if not file:
+            return {"file": None, "trim": None, "index": used, "bounds": (start, length),
+                    "why": why}
+        _enrich_from_info(item, WORK / f"{safe}.mp4")
+        log(f"repost: compilation {key} -> scene {used + 1}/{len(segments)} "
+            f"({start:.0f}s + {length:.0f}s)")
+        return {"file": file, "trim": None, "index": used, "bounds": (start, length), "why": ""}
+
+    # first time through: fetch the whole thing, find the scenes, cache them
+    full, why = _download(item, max_height=720)
+    if not full:
+        return {"file": None, "trim": None, "index": used, "bounds": None, "why": why}
+    segments = longclip.detect_segments(full)
+    if not segments:
+        return {"file": None, "trim": None, "index": used, "bounds": None,
+                "why": "no usable scenes found in the compilation"}
+    cache[key] = [list(s) for s in segments]
+    if used >= len(segments):
+        _mark_seen(state, source["id"], key + "#!")
+        return {"file": None, "trim": None, "index": used, "bounds": None,
+                "why": f"all {len(segments)} scenes of this compilation have been posted"}
+    start, length = segments[used]
+    log(f"repost: compilation {key} -> scene {used + 1}/{len(segments)} "
+        f"({start:.0f}s + {length:.0f}s)")
+    return {"file": full, "trim": (start, length), "index": used,
+            "bounds": (start, length), "why": ""}
 
 
 def _ig_accepts(file: Path) -> bool:
@@ -565,9 +710,38 @@ def _seen_anywhere(state: dict, key: str) -> bool:
     return False
 
 
+def _split_used(state: dict, source_id: str, base_key: str) -> int:
+    """How many clips have already been cut out of this long video.
+
+    Split sources store one key per clip, `youtube:<id>#<n>`, so the count of
+    used windows survives the 100-entry window that `state["items"]` keeps.
+    """
+    prefix = base_key + "#"
+    return sum(1 for key in state.get("seen", {}).get(source_id, [])
+               if key.startswith(prefix) and key[len(prefix):].isdigit())
+
+
+def _split_exhausted(state: dict, source_id: str, base_key: str) -> bool:
+    """True when every usable window in this long video has been posted."""
+    return (base_key + "#!") in state.get("seen", {}).get(source_id, [])
+
+
 def _attempts(state: dict, key: str) -> int:
     """How many times this item already failed - retried items stop at 3."""
     return sum(1 for it in state["items"] if it.get("key") == key)
+
+
+def _attempts_split(state: dict, key: str) -> int:
+    """Failed attempts on a compilation video, counting every scene of it.
+
+    A scene's entry is keyed `youtube:<id>#<n>`, so a plain key match would
+    miss the failures and the scene would be retried forever.
+    """
+    total = _attempts(state, key)
+    prefix = key + "#"
+    total += sum(1 for it in state["items"]
+                 if str(it.get("key", "")).startswith(prefix))
+    return total
 
 
 def run_cycle(only_source: str | None = None, max_items: int | None = None) -> dict:
@@ -640,8 +814,21 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                                                     "error": str(exc)[:300]}]
             _save_state(state)
             continue
-        fresh = [i for i in found if not _seen_anywhere(state, i["key"])
-                 and _attempts(state, i["key"]) < 3]
+        fresh = []
+        for cand in found:
+            if source.get("split"):
+                # a compilation video stays fresh until its windows run out
+                if _split_exhausted(state, source["id"], cand["key"]):
+                    continue
+                if _split_used(state, source["id"], cand["key"]) >= int(source.get("split_max", 8)):
+                    continue
+                if _attempts_split(state, cand["key"]) < 3:
+                    fresh.append(cand)
+                continue
+            if _seen_anywhere(state, cand["key"]):
+                continue
+            if _attempts(state, cand["key"]) < 3:
+                fresh.append(cand)
         log(f"repost: {source['kind']} {source['ident']}: {len(fresh)} new of {len(found)}")
         for item in fresh[:source["max_per_run"]]:
             if len(made) >= cycle_limit:
@@ -654,13 +841,34 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                      "title": item["title"], "kind": item["kind"], "url": item.get("permalink") or item["url"],
                      "at": _now_iso(), "status": "failed", "package": "", "results": [], "detail": ""}
             try:
-                file, why = _download(item)
+                window = None
+                bounds = None
+                clip_index = 0
+                scene_note = ""
+                if source.get("split"):
+                    # a compilation video: post one scene out of it as its
+                    # own short-form clip
+                    split = _download_split(item, source, state)
+                    file, why = split["file"], split["why"]
+                    window, bounds, clip_index = split["trim"], split["bounds"], split["index"]
+                    if file:
+                        # a scene's identity is the video plus the scene
+                        # number, so the next cycle picks the next scene
+                        entry["key"] = f"{item['key']}#{clip_index}"
+                        entry["title"] = item["title"]
+                        item["title"] = SPLIT_TITLE
+                        scene_note = (f"scene {clip_index + 1} of a compilation "
+                                      f"({bounds[0]:.0f}s+{bounds[1]:.0f}s)")
+                        entry["detail"] = scene_note
+                else:
+                    file, why = _download(item)
                 if not file:
                     entry["detail"] = why or "download failed"
                 else:
                     edited = False
+                    job_key = entry["key"]
                     if source.get("edit", True) and not _is_image(file):
-                        clip = _edit_video(file, item)
+                        clip = _edit_video(file, item, window=window, job_key=job_key)
                         if clip:
                             file, edited = clip, True
                         else:
@@ -676,8 +884,8 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                                                  "quota": bool(r.get("quota"))}
                                                 for r in results]
                             entry["status"] = "posted" if any(r["ok"] for r in entry["results"]) else "failed"
-                            entry["detail"] = "; ".join(f"{r['platform']}: {r['error'] or 'posted'}"
-                                                        for r in entry["results"])
+                            entry["detail"] = ((scene_note + "; ") if scene_note else "") + "; ".join(
+                                f"{r['platform']}: {r['error'] or 'posted'}" for r in entry["results"])
                             for r in entry["results"]:
                                 if r.get("quota"):
                                     quota_skipped.append(r["platform"])
@@ -685,13 +893,19 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                                         f"skipping {r['platform']} this cycle")
                         else:
                             entry["status"] = "packaged"
-                            entry["detail"] = ("edited with Grand6, " if edited else "") + "waiting at the Approval Gate"
+                            entry["detail"] = ((scene_note + "; ") if scene_note else "") + (
+                                "edited with Grand6, " if edited else "") + "waiting at the Approval Gate"
             except Exception as exc:  # noqa: BLE001
                 entry["detail"] = repr(exc)[:300]
                 log(f"repost: item {item['key']} failed: {exc!r}", level="error")
             state["items"] = [*state["items"][-99:], entry]
             if entry["status"] in ("posted", "packaged"):
-                _mark_seen(state, source["id"], item["key"])  # failures stay fresh and retry (max 3)
+                # failures stay fresh and retry (max 3)
+                _mark_seen(state, source["id"], entry["key"])
+                if entry["key"] != item["key"]:
+                    # the base video is consumed too, so it is not picked up
+                    # again as a whole
+                    _mark_seen(state, source["id"], item["key"])
                 made.append(entry)
                 made_kinds[qk] += 1
             else:
