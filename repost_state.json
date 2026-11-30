@@ -2,140 +2,140 @@
  "config": {
   "sources": [
    {
-    "id": "acbd7159",
+    "id": "227ffa39",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@alizedits/shorts",
-    "ident": "alizedits",
+    "url": "https://www.youtube.com/channel/UCugohF5DGk6ScaY_4MJKLOg/shorts",
+    "ident": "UCugohF5DGk6ScaY_4MJKLOg",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "08d813ca",
+    "id": "4bdec0a7",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@TaleTalker088/shorts",
-    "ident": "TaleTalker088",
+    "url": "https://www.youtube.com/channel/UCJMlB7oNJsBzDWhqAegTAyA/shorts",
+    "ident": "UCJMlB7oNJsBzDWhqAegTAyA",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "87b788fc",
+    "id": "479586d5",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@YahBak/shorts",
-    "ident": "YahBak",
+    "url": "https://www.youtube.com/channel/UCSZ1R3VOK2r9-7x8htiatwQ/shorts",
+    "ident": "UCSZ1R3VOK2r9-7x8htiatwQ",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "841aac0a",
+    "id": "8f30488e",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@sippymemes/shorts",
-    "ident": "sippymemes",
+    "url": "https://www.youtube.com/channel/UCBogekvnRiP51QVuFR3C5Cg/shorts",
+    "ident": "UCBogekvnRiP51QVuFR3C5Cg",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "24a75d4d",
+    "id": "f940a403",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@Editclips-k2r/shorts",
-    "ident": "Editclips-k2r",
+    "url": "https://www.youtube.com/channel/UColInHhHWrFTzTPC6EtoVQg/shorts",
+    "ident": "UColInHhHWrFTzTPC6EtoVQg",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "46a3b521",
+    "id": "2c709f48",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@Armanyt89/shorts",
-    "ident": "Armanyt89",
+    "url": "https://www.youtube.com/channel/UCz0m2M4TmQnYFirPDbRVCVw/shorts",
+    "ident": "UCz0m2M4TmQnYFirPDbRVCVw",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "412cb873",
+    "id": "5cd00b1e",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@CLIPSEDIT.88/shorts",
-    "ident": "CLIPSEDIT.88",
+    "url": "https://www.youtube.com/channel/UCVsHDFSdyuqhT7bKocs1HaA/shorts",
+    "ident": "UCVsHDFSdyuqhT7bKocs1HaA",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "6a4c4172",
+    "id": "f1760c28",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@FireflyEdtx/shorts",
-    "ident": "FireflyEdtx",
+    "url": "https://www.youtube.com/channel/UC0bOwPmpUQXhhuAArhzf37w/shorts",
+    "ident": "UC0bOwPmpUQXhhuAArhzf37w",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "f3589b17",
+    "id": "ef162af7",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@xCROSSx3/shorts",
-    "ident": "xCROSSx3",
+    "url": "https://www.youtube.com/channel/UCpOCUPuhb-7-1nJTAkFdQmg/shorts",
+    "ident": "UCpOCUPuhb-7-1nJTAkFdQmg",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "a966408c",
+    "id": "f34d6b57",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@Maqurak/shorts",
-    "ident": "Maqurak",
+    "url": "https://www.youtube.com/channel/UCwdlw3qwlS24kvyFcw-XVhA/shorts",
+    "ident": "UCwdlw3qwlS24kvyFcw-XVhA",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "201c4863",
+    "id": "4fdca86a",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@Ardan-editzz/shorts",
-    "ident": "Ardan-editzz",
+    "url": "https://www.youtube.com/channel/UCwK7maXo5PavcqOtDHFKHqA/shorts",
+    "ident": "UCwK7maXo5PavcqOtDHFKHqA",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "ae20ea75",
+    "id": "5d723db4",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@buschx_ae/shorts",
-    "ident": "buschx_ae",
+    "url": "https://www.youtube.com/channel/UCPRJ9sz2EKBUvXiBe_TKBZA/shorts",
+    "ident": "UCPRJ9sz2EKBUvXiBe_TKBZA",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "1ccfd05a",
+    "id": "ed1b2cfb",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@Avexnedit/shorts",
-    "ident": "Avexnedit",
+    "url": "https://www.youtube.com/channel/UCY978kXpidhx6ffAmoVIoAg/shorts",
+    "ident": "UCY978kXpidhx6ffAmoVIoAg",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "28e73ff2",
+    "id": "3b9231b6",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@real_neox-EDITS/shorts",
-    "ident": "real_neox-EDITS",
+    "url": "https://www.youtube.com/channel/UC2Ek0isWe7gLs4OlNBAluvw/shorts",
+    "ident": "UC2Ek0isWe7gLs4OlNBAluvw",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
@@ -242,20 +242,20 @@
     "edit": true
    },
    {
-    "id": "0772332c",
+    "id": "9425298e",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@HhHh-n4h7i/shorts",
-    "ident": "HhHh-n4h7i",
+    "url": "https://www.youtube.com/channel/UCbBFrlkYfMyRXelvmfEL1zw/shorts",
+    "ident": "UCbBFrlkYfMyRXelvmfEL1zw",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
     "edit": true
    },
    {
-    "id": "76ce906f",
+    "id": "f4613b50",
     "kind": "youtube",
-    "url": "https://www.youtube.com/@JackHayes0/shorts",
-    "ident": "JackHayes0",
+    "url": "https://www.youtube.com/channel/UC0abQ-ZIgfwQ3L6t_xz_CEw/shorts",
+    "ident": "UC0abQ-ZIgfwQ3L6t_xz_CEw",
     "enabled": true,
     "max_per_run": 2,
     "min_score": 100,
@@ -281,7 +281,7 @@
   "post_gap_slack_min": 15
  },
  "seen": {
-  "acbd7159": [
+  "227ffa39": [
    "youtube:Fox8Zvh2Y38",
    "youtube:2U13vMS5ilo",
    "youtube:OJ5Xfz6fMyA",
@@ -327,7 +327,7 @@
    "tiktok:7712005457438608670",
    "tiktok:7712005155532606751"
   ],
-  "08d813ca": [
+  "4bdec0a7": [
    "youtube:w0raibjQi4o",
    "youtube:l7hoasyPuI8",
    "youtube:_Y1kTny7V3s",
@@ -361,7 +361,29 @@
   ],
   "bf607df4": [
    "tiktok:7713123241765686541"
-  ]
+  ],
+  "479586d5": [],
+  "ef162af7": [],
+  "de2fe594": [],
+  "38b4aeb8": [],
+  "5cd00b1e": [],
+  "14b2c4e4": [],
+  "ed1b2cfb": [],
+  "d014b8ca": [],
+  "f940a403": [],
+  "f1760c28": [],
+  "884ab56b": [],
+  "cdaf5523": [],
+  "3b9231b6": [],
+  "f34d6b57": [],
+  "9425298e": [],
+  "2c709f48": [],
+  "a8c95400": [],
+  "f4613b50": [],
+  "5d723db4": [],
+  "1bbbb631": [],
+  "4fdca86a": [],
+  "8f30488e": []
  },
  "runs": [
   {

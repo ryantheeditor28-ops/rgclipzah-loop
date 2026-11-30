@@ -550,36 +550,24 @@ def _mark_seen(state: dict, source_id: str, key: str) -> None:
     state["seen"][source_id] = seen[-400:]
 
 
+def _seen_anywhere(state: dict, key: str) -> bool:
+    """Has this item key already been used by ANY source?
+
+    `state["seen"]` is a dict of source_id -> list of keys, so the same video
+    listed under two different source ids would look unseen to both of them
+    and get reposted twice. The same creator can be reached by more than one
+    URL - @handle and channel-id resolve to the same channel - so the dedupe
+    has to be global on the item key, not per source.
+    """
+    for keys in state.get("seen", {}).values():
+        if key in keys:
+            return True
+    return False
+
+
 def _attempts(state: dict, key: str) -> int:
     """How many times this item already failed - retried items stop at 3."""
     return sum(1 for it in state["items"] if it.get("key") == key)
-
-
-def _caption_key(hook: str) -> str:
-    """Caption identity: lowercased, every non-word char stripped."""
-    return re.sub(r"[^\w]+", "", hook.lower())
-
-
-def _dup_caption(state: dict, item: dict) -> bool:
-    """True when this video's caption would repeat a recently posted one.
-
-    Some source creators title every upload the same, so video-ID dedupe
-    alone let one caption ship on post after post. Compare captions instead:
-    a fresh video whose caption matches the recent history is skipped."""
-    if item.get("kind") != "video":
-        return False
-    key = _caption_key(_hook(item["title"]))
-    return bool(key) and key in state.get("hook_history", [])
-
-
-def _remember_caption(state: dict, item: dict) -> None:
-    """Record a shipped caption so the same text does not repeat soon."""
-    key = _caption_key(_hook(item["title"]))
-    if not key:
-        return
-    hist = [k for k in state.get("hook_history", []) if k != key]
-    hist.append(key)
-    state["hook_history"] = hist[-40:]
 
 
 def run_cycle(only_source: str | None = None, max_items: int | None = None) -> dict:
@@ -652,12 +640,9 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                                                     "error": str(exc)[:300]}]
             _save_state(state)
             continue
-        fresh = [i for i in found if i["key"] not in state["seen"].get(source["id"], [])
+        fresh = [i for i in found if not _seen_anywhere(state, i["key"])
                  and _attempts(state, i["key"]) < 3]
-        dupes = sum(1 for i in fresh if _dup_caption(state, i))
-        fresh = [i for i in fresh if not _dup_caption(state, i)]
-        log(f"repost: {source['kind']} {source['ident']}: {len(fresh)} new of {len(found)}"
-            + (f", {dupes} skipped (caption repeats a recent post)" if dupes else ""))
+        log(f"repost: {source['kind']} {source['ident']}: {len(fresh)} new of {len(found)}")
         for item in fresh[:source["max_per_run"]]:
             if len(made) >= cycle_limit:
                 break
@@ -707,7 +692,6 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
             state["items"] = [*state["items"][-99:], entry]
             if entry["status"] in ("posted", "packaged"):
                 _mark_seen(state, source["id"], item["key"])  # failures stay fresh and retry (max 3)
-                _remember_caption(state, item)
                 made.append(entry)
                 made_kinds[qk] += 1
             else:
