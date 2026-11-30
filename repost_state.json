@@ -353,18 +353,14 @@
    "youtube:KJEUnx-lrYY",
    "youtube:ylNpxGB08uU",
    "youtube:o3smlsej1J4",
-   "youtube:8Ucp27jL4os"
+   "youtube:8Ucp27jL4os",
+   "youtube:OoMokKYoCBs"
   ],
   "bf607df4": [
    "tiktok:7713123241765686541"
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-27T00:30:56+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-27T02:30:57+00:00",
    "ok": true,
@@ -509,21 +505,14 @@
    "at": "2026-11-30T03:01:35+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-11-30T05:01:23+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:PNWiInXEXWc",
-   "source": "youtube FireflyEdtx",
-   "title": "\"He Lost His Best Friend\" | Flashpoint | Hymn For The Weekend - Coldplay #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=PNWiInXEXWc",
-   "at": "2026-11-26T18:37:48+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] PNWiInXEXWc: Requested format is not available. Use --list-formats for a list of available formats"
-  },
   {
    "key": "youtube:JxuOilOHRF0",
    "source": "youtube xCROSSx3",
@@ -2332,9 +2321,36 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:OoMokKYoCBs",
+   "source": "youtube TaleTalker088",
+   "title": "Before you mess with him, you'd better know who he is.\ud83d\ude33",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=OoMokKYoCBs",
+   "at": "2026-11-30T05:01:24+00:00",
+   "status": "posted",
+   "package": "20261130-0502-0ef828",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgWm5HqicZW/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1141407948261883",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-11-30T03:01:35+00:00",
+ "last_run": "2026-11-30T05:01:23+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2349,6 +2365,7 @@
   "hestherudestwaiteriveeverseen",
   "homievsatroublemakingghost",
   "isitbettertobelovedorfeared",
-  "onebeewasallittooktowreckbrosunmatchedaura"
+  "onebeewasallittooktowreckbrosunmatchedaura",
+  "beforeyoumesswithhimyoudbetterknowwhoheis"
  ]
 }
