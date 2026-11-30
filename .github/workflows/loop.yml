@@ -173,6 +173,9 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
         run: python run_loop.py
 
+      # The state file is the dedupe ledger - if this push fails, the next
+      # cycle does not know what was already posted and posts it again. Retry
+      # a few times: a lost push means a duplicate post on every platform.
       - name: Persist state (dedupe, caps, throttle)
         if: steps.gate.outputs.due == 'true'
         run: |
@@ -180,4 +183,13 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add repost_state.json
           git diff --cached --quiet || git commit -m "loop state $(date -u +%Y%m%d-%H%M)"
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "state pushed (attempt $attempt)"
+              exit 0
+            fi
+            echo "state push attempt $attempt failed - retrying"
+            sleep 10
+          done
+          echo "state push failed after 5 attempts - the next cycle may repost this clip"
+          exit 1
