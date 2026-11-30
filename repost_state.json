@@ -352,18 +352,14 @@
    "youtube:LLp1sS_ZjA8",
    "youtube:KJEUnx-lrYY",
    "youtube:ylNpxGB08uU",
-   "youtube:o3smlsej1J4"
+   "youtube:o3smlsej1J4",
+   "youtube:8Ucp27jL4os"
   ],
   "bf607df4": [
    "tiktok:7713123241765686541"
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-26T22:30:52+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-27T00:30:56+00:00",
    "ok": true,
@@ -508,21 +504,14 @@
    "at": "2026-11-29T23:58:39+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-11-30T03:01:35+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:reQuVIGjCgw",
-   "source": "youtube FireflyEdtx",
-   "title": "\"He Passed As Human\" | Kingsman: The Secret Service | Hymn For The Weekend - Coldplay #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=reQuVIGjCgw",
-   "at": "2026-11-26T18:37:21+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] reQuVIGjCgw: Requested format is not available. Use --list-formats for a list of available formats"
-  },
   {
    "key": "youtube:PNWiInXEXWc",
    "source": "youtube FireflyEdtx",
@@ -2316,9 +2305,36 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:8Ucp27jL4os",
+   "source": "youtube TaleTalker088",
+   "title": "One bee was all it took to wreck bro's unmatched aura. \ud83d\ude02\ud83d\ude05",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=8Ucp27jL4os",
+   "at": "2026-11-30T03:01:37+00:00",
+   "status": "posted",
+   "package": "20261130-0302-a27734",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgWZLcfh-Es/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1085799861149901",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-11-29T23:58:39+00:00",
+ "last_run": "2026-11-30T03:01:35+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2332,6 +2348,7 @@
   "hisstrengthhasneverneededanexplanation",
   "hestherudestwaiteriveeverseen",
   "homievsatroublemakingghost",
-  "isitbettertobelovedorfeared"
+  "isitbettertobelovedorfeared",
+  "onebeewasallittooktowreckbrosunmatchedaura"
  ]
 }
