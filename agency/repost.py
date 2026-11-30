@@ -735,13 +735,15 @@ def _attempts_split(state: dict, key: str) -> int:
     """Failed attempts on a compilation video, counting every scene of it.
 
     A scene's entry is keyed `youtube:<id>#<n>`, so a plain key match would
-    miss the failures and the scene would be retried forever.
+    miss the failures. Only failures count - the successful scenes of a
+    compilation are meant to pile up, and counting them would cut the
+    video off after three posts.
     """
-    total = _attempts(state, key)
     prefix = key + "#"
-    total += sum(1 for it in state["items"]
-                 if str(it.get("key", "")).startswith(prefix))
-    return total
+    return sum(1 for it in state["items"]
+               if it.get("status") not in ("posted", "packaged")
+               and (it.get("key") == key
+                    or str(it.get("key", "")).startswith(prefix)))
 
 
 def run_cycle(only_source: str | None = None, max_items: int | None = None) -> dict:
