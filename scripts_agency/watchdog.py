@@ -291,8 +291,17 @@ def main() -> int:
     print(f"stall threshold {STALL_HOURS}h, dead threshold {DEAD_HOURS}h")
 
     problems: list[str] = []
-    if api_key:
+    if api_key and silence_h >= STALL_HOURS:
+        # Only touch the cron-job.org API when the feed is actually late.
+        # The free plan allows only 100 API requests a day, and this
+        # watchdog runs hourly - checking every time would eat the whole
+        # quota and lock out the self-repair. cron-job.org's own failure
+        # email covers the "job is failing but the feed is still moving"
+        # case, so we only need the API when something is wrong.
         problems = repair_cronjob(api_key, pat)
+    elif api_key:
+        print("  feed is on time - not touching the cron-job.org API "
+              "(daily quota)")
     else:
         print("  no CRONJOB_API_KEY - skipping the cron-job.org check")
 
