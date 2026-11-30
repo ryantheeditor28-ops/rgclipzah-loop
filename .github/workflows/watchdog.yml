@@ -40,4 +40,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
+          GITHUB_TRIGGER_TOKEN: ${{ secrets.GITHUB_TRIGGER_TOKEN }}
         run: python scripts_agency/watchdog.py

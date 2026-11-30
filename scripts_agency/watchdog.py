@@ -165,56 +165,64 @@ def close_issue(repo: str, token: str) -> None:
     print(f"  closed issue #{existing}: HTTP {status}")
 
 
-def reenable_cronjob(api_key: str) -> None:
-    """Turn the cron-job.org job back on if it was auto-disabled.
+def repair_cronjob(api_key: str, pat: str) -> list[str]:
+    """Make sure the cron-job.org job exists, is enabled and is not failing.
 
     cron-job.org switches a job off after 25 consecutive failures. A PAT
     that expired is the most likely cause and it is invisible until the
     feed stops entirely.
+
+    Returns a list of problems found (empty when the job is healthy).
     """
-    req = urllib.request.Request(CRON_API + "/jobs", method="GET")
-    req.add_header("Accept", "application/json")
-    req.add_header("Authorization", f"Bearer {api_key}")
-    req.add_header("User-Agent", "rgclipzah-watchdog")
+    sys.path.insert(0, str(ROOT / "scripts_agency"))
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            listing = json.loads(resp.read())
+        from cronjob_setup import api as cron_api, find_job, job_definition
     except Exception as exc:  # noqa: BLE001
-        print(f"  cron-job.org list failed: {exc!r}")
-        return
-    for job in listing.get("jobs", []):
-        if job.get("title") != CRONJOB_TITLE:
-            continue
-        job_id = int(job["jobId"])
-        if job.get("enabled", True):
-            print(f"  cron-job.org job {job_id} is enabled")
-            return
-        # fetch the stored definition, flip the switch, put it back
-        req = urllib.request.Request(f"{CRON_API}/jobs/{job_id}", method="GET")
-        req.add_header("Accept", "application/json")
-        req.add_header("Authorization", f"Bearer {api_key}")
-        req.add_header("User-Agent", "rgclipzah-watchdog")
-        try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                details = json.loads(resp.read()).get("jobDetails") or {}
-        except Exception as exc:  # noqa: BLE001
-            print(f"  cron-job.org detail failed: {exc!r}")
-            return
-        details["enabled"] = True
-        payload = json.dumps({"job": details}).encode("utf-8")
-        req = urllib.request.Request(f"{CRON_API}/jobs/{job_id}", data=payload,
-                                     method="PATCH")
-        req.add_header("Accept", "application/json")
-        req.add_header("Content-Type", "application/json")
-        req.add_header("Authorization", f"Bearer {api_key}")
-        req.add_header("User-Agent", "rgclipzah-watchdog")
-        try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                print(f"  cron-job.org job {job_id} was disabled - "
-                      f"re-enabled (HTTP {resp.status})")
-        except urllib.error.HTTPError as exc:
-            print(f"  cron-job.org re-enable failed: HTTP {exc.code} "
-                  f"{exc.read().decode('utf-8', 'replace')[:200]}")
+        print(f"  cron-job.org client unavailable: {exc!r}")
+        return []
+
+    problems: list[str] = []
+    job_id, _ = find_job(api_key)
+
+    if not job_id:
+        if not pat:
+            problems.append("the cron-job.org job is missing and there is no "
+                            "GITHUB_TRIGGER_TOKEN to rebuild it with")
+        else:
+            status, body = cron_api("PUT", "/jobs", api_key, {"job": job_definition(pat)})
+            print(f"  cron-job.org job was missing - created (HTTP {status})")
+            if status not in (200, 201):
+                problems.append(f"could not recreate the cron-job.org job: HTTP {status}")
+        return problems
+
+    status, body = cron_api("GET", f"/jobs/{job_id}", api_key)
+    details = (body or {}).get("jobDetails") if isinstance(body, dict) else None
+    if details and not details.get("enabled", True):
+        if pat:
+            status, body = cron_api("PATCH", f"/jobs/{job_id}", api_key,
+                                    {"job": job_definition(pat)})
+            print(f"  cron-job.org job {job_id} was disabled - rebuilt (HTTP {status})")
+            if status not in (200, 201):
+                problems.append(f"could not re-enable the cron-job.org job: HTTP {status}")
+        else:
+            problems.append("the cron-job.org job is disabled and there is no "
+                            "GITHUB_TRIGGER_TOKEN to rebuild it with")
+    else:
+        print(f"  cron-job.org job {job_id} is enabled")
+
+    # a run of failures means the PAT inside the job is dead
+    hstatus, hbody = cron_api("GET", f"/jobs/{job_id}/history", api_key)
+    if hstatus == 200 and isinstance(hbody, dict):
+        history = hbody.get("history", [])[-5:]
+        bad = [h for h in history
+               if h.get("status") not in (200, "200", "success", "ok")
+               and (h.get("httpStatus") or 0) >= 400]
+        if len(bad) == len(history) and history:
+            problems.append(
+                f"the last {len(history)} cron-job.org runs all failed "
+                f"(HTTP {bad[-1].get('httpStatus')}) - the GitHub PAT inside "
+                "the job is probably expired")
+    return problems
 
 
 # ----------------------------------------------------------------- main
@@ -223,6 +231,7 @@ def main() -> int:
     repo = os.environ.get("GH_REPO", "ryantheeditor28-ops/rgclipzah-loop")
     token = os.environ.get("GH_TOKEN", "").strip()
     api_key = os.environ.get("CRONJOB_API_KEY", "").strip()
+    pat = os.environ.get("GITHUB_TRIGGER_TOKEN", "").strip()
 
     try:
         state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
@@ -245,10 +254,11 @@ def main() -> int:
     print(f"last post: {since}  ({silence_h:.2f}h ago)")
     print(f"stall threshold {STALL_HOURS}h, dead threshold {DEAD_HOURS}h")
 
+    problems: list[str] = []
     if api_key:
-        reenable_cronjob(api_key)
+        problems = repair_cronjob(api_key, pat)
     else:
-        print("  no CRONJOB_API_KEY - skipping the cron-job.org re-enable check")
+        print("  no CRONJOB_API_KEY - skipping the cron-job.org check")
 
     if not token:
         print("  no GH_TOKEN - cannot dispatch or file an issue")
@@ -258,19 +268,32 @@ def main() -> int:
         detail = (f"The watchdog has seen {silence_h:.1f} hours of silence. "
                   "The external trigger is probably dead or the workflow is "
                   "failing on every platform.")
-        print(f"feed is DEAD - raising an issue")
-        raise_issue(repo, token, since, detail)
+        print("feed is DEAD - raising an issue")
+        raise_issue(repo, token, since, detail + _extra(problems))
         dispatch_loop(repo, token)
         return 0
 
+    if problems:
+        detail = "The trigger is in trouble even though the feed is still moving."
+        print("trigger problems found - raising an issue")
+        raise_issue(repo, token, since, detail + _extra(problems))
+        return 0
+
     if silence_h >= STALL_HOURS:
-        print(f"feed is LATE - dispatching the loop")
+        print("feed is LATE - dispatching the loop")
         dispatch_loop(repo, token)
         return 0
 
     print("feed is healthy")
     close_issue(repo, token)
     return 0
+
+
+def _extra(problems: list[str]) -> str:
+    if not problems:
+        return ""
+    return "\n\nAlso:\n" + "\n".join(f"* {p}" for p in problems)
+
 
 
 if __name__ == "__main__":
