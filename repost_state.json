@@ -390,7 +390,8 @@
    "youtube:jB7pM4CfYxE#6",
    "youtube:jB7pM4CfYxE#7",
    "youtube:jB7pM4CfYxE#8",
-   "youtube:jB7pM4CfYxE#9"
+   "youtube:jB7pM4CfYxE#9",
+   "youtube:jB7pM4CfYxE#10"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -401,11 +402,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-28T04:30:58+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-28T06:30:56+00:00",
    "ok": true,
@@ -550,21 +546,14 @@
    "at": "2026-12-01T07:01:53+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-01T09:01:55+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:TlklP32B_Hs",
-   "source": "youtube alizedits",
-   "title": "New Additon! - Corsair HS35 V3 #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=TlklP32B_Hs",
-   "at": "2026-11-26T20:31:24+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] TlklP32B_Hs: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:spGtZd74D5o",
    "source": "youtube alizedits",
@@ -2603,9 +2592,43 @@
     }
    ],
    "detail": "scene 10 of a compilation (237s+15s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:jB7pM4CfYxE#10",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "45",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=jB7pM4CfYxE",
+   "at": "2026-12-01T09:01:56+00:00",
+   "status": "posted",
+   "package": "20261201-0902-7dd84d",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/UiZajscTgQY",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgZnKyPzA5a/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/2188444821761470",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 11 of a compilation (253s+12s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-01T07:01:53+00:00",
+ "last_run": "2026-12-01T09:01:55+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
