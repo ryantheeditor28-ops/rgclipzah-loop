@@ -394,7 +394,8 @@
    "youtube:jB7pM4CfYxE#10",
    "youtube:jB7pM4CfYxE#11",
    "youtube:goJNGF1YzJM#0",
-   "youtube:goJNGF1YzJM"
+   "youtube:goJNGF1YzJM",
+   "youtube:goJNGF1YzJM#1"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -405,11 +406,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-28T10:31:12+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-28T12:30:55+00:00",
    "ok": true,
@@ -554,21 +550,14 @@
    "at": "2026-12-01T13:01:59+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-01T15:06:26+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:_Y1kTny7V3s",
-   "source": "youtube TaleTalker088",
-   "title": "He's the most polite robber I've ever seen. \ud83d\ude33\ud83d\ude02",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=_Y1kTny7V3s",
-   "at": "2026-11-26T20:31:29+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] _Y1kTny7V3s: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:eV3cMxiLCzA",
    "source": "youtube YahBak",
@@ -2673,9 +2662,43 @@
     }
    ],
    "detail": "scene 1 of a compilation (0s+54s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:goJNGF1YzJM#1",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "44",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=goJNGF1YzJM",
+   "at": "2026-12-01T15:06:27+00:00",
+   "status": "posted",
+   "package": "20261201-1506-8abbfe",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/96ybZjxEK0s",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgaQ8FKCgKv/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/2650445748751969",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 2 of a compilation (54s+22s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-01T13:01:59+00:00",
+ "last_run": "2026-12-01T15:06:26+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
