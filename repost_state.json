@@ -396,7 +396,8 @@
    "youtube:goJNGF1YzJM#0",
    "youtube:goJNGF1YzJM",
    "youtube:goJNGF1YzJM#1",
-   "youtube:goJNGF1YzJM#2"
+   "youtube:goJNGF1YzJM#2",
+   "youtube:goJNGF1YzJM#3"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -407,11 +408,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-28T14:30:52+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-28T16:31:02+00:00",
    "ok": true,
@@ -556,21 +552,14 @@
    "at": "2026-12-01T17:01:49+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-01T19:01:56+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:yCZPwciwm_8",
-   "source": "youtube YahBak",
-   "title": "\u201cHe Turned a Bow and Arrow Into a Gatling Gun!\u201d\u2620\ufe0f\ud83d\udd25 | Robin Hood | #Trending #Shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=yCZPwciwm_8",
-   "at": "2026-11-26T20:31:33+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] yCZPwciwm_8: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:cmyqZ6LeYNE",
    "source": "youtube sippymemes",
@@ -2719,9 +2708,43 @@
     }
    ],
    "detail": "scene 3 of a compilation (76s+20s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:goJNGF1YzJM#3",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "44",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=goJNGF1YzJM",
+   "at": "2026-12-01T19:01:56+00:00",
+   "status": "posted",
+   "package": "20261201-1902-36b7f4",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/NBmHsBmarF8",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/Dgar1vOB4_c/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1473975610819564",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 4 of a compilation (96s+14s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-01T17:01:49+00:00",
+ "last_run": "2026-12-01T19:01:56+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
