@@ -389,7 +389,8 @@
    "youtube:jB7pM4CfYxE#5",
    "youtube:jB7pM4CfYxE#6",
    "youtube:jB7pM4CfYxE#7",
-   "youtube:jB7pM4CfYxE#8"
+   "youtube:jB7pM4CfYxE#8",
+   "youtube:jB7pM4CfYxE#9"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -400,11 +401,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-28T02:30:58+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-28T04:30:58+00:00",
    "ok": true,
@@ -549,43 +545,14 @@
    "at": "2026-12-01T05:01:44+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-01T07:01:53+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "tiktok:7712005457438608670",
-   "source": "tiktok jxudk24",
-   "title": "#movie ",
-   "kind": "video",
-   "url": "https://www.tiktok.com/@jxudk24/video/7712005457438608670",
-   "at": "2026-11-26T18:43:08+00:00",
-   "status": "posted",
-   "package": "20261126-1843-cba7ce",
-   "results": [
-    {
-     "platform": "youtube",
-     "ok": true,
-     "url": "https://www.youtube.com/shorts/8yJZTsVd-ss",
-     "error": "",
-     "quota": false
-    },
-    {
-     "platform": "instagram",
-     "ok": true,
-     "url": "https://www.instagram.com/reel/DgNxwrmpA0c/",
-     "error": "",
-     "quota": false
-    },
-    {
-     "platform": "facebook",
-     "ok": true,
-     "url": "https://www.facebook.com/reel/1802511097528930",
-     "error": "",
-     "quota": false
-    }
-   ],
-   "detail": "youtube: posted; instagram: posted; facebook: posted"
-  },
   {
    "key": "youtube:TlklP32B_Hs",
    "source": "youtube alizedits",
@@ -2602,9 +2569,43 @@
     }
    ],
    "detail": "scene 9 of a compilation (202s+36s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:jB7pM4CfYxE#9",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "45",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=jB7pM4CfYxE",
+   "at": "2026-12-01T07:01:54+00:00",
+   "status": "posted",
+   "package": "20261201-0702-3a16a8",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/eFDDEQl4uAo",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgZZdtiv1R9/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1129076716619447",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 10 of a compilation (237s+15s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-01T05:01:44+00:00",
+ "last_run": "2026-12-01T07:01:53+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
