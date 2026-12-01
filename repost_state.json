@@ -391,7 +391,8 @@
    "youtube:jB7pM4CfYxE#7",
    "youtube:jB7pM4CfYxE#8",
    "youtube:jB7pM4CfYxE#9",
-   "youtube:jB7pM4CfYxE#10"
+   "youtube:jB7pM4CfYxE#10",
+   "youtube:jB7pM4CfYxE#11"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -402,11 +403,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-28T06:30:56+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-28T08:31:19+00:00",
    "ok": true,
@@ -551,21 +547,14 @@
    "at": "2026-12-01T09:01:55+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-01T11:02:02+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:spGtZd74D5o",
-   "source": "youtube alizedits",
-   "title": "DREAM + DEDICATION #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=spGtZd74D5o",
-   "at": "2026-11-26T20:31:25+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] spGtZd74D5o: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:l7hoasyPuI8",
    "source": "youtube TaleTalker088",
@@ -2626,9 +2615,43 @@
     }
    ],
    "detail": "scene 11 of a compilation (253s+12s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:jB7pM4CfYxE#11",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "45",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=jB7pM4CfYxE",
+   "at": "2026-12-01T11:02:02+00:00",
+   "status": "posted",
+   "package": "20261201-1102-73ffe1",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/W4C3IqtkcSQ",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgZ07P9OljX/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/29001937199506004",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 12 of a compilation (265s+23s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-01T09:01:55+00:00",
+ "last_run": "2026-12-01T11:02:02+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
