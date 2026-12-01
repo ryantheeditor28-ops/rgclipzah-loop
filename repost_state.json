@@ -387,7 +387,8 @@
    "youtube:jB7pM4CfYxE#3",
    "youtube:jB7pM4CfYxE#4",
    "youtube:jB7pM4CfYxE#5",
-   "youtube:jB7pM4CfYxE#6"
+   "youtube:jB7pM4CfYxE#6",
+   "youtube:jB7pM4CfYxE#7"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -398,11 +399,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-27T22:30:57+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-28T00:31:37+00:00",
    "ok": true,
@@ -547,21 +543,14 @@
    "at": "2026-12-01T01:02:27+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-01T03:01:48+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:cnMT5ibXIj8",
-   "source": "youtube real_neox-EDITS",
-   "title": "' When Cap picked up Mjolnir \ud83d\udd25\ud83d\udc80\"- | Captain America- Edit",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=cnMT5ibXIj8",
-   "at": "2026-11-26T18:42:16+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] cnMT5ibXIj8: Requested format is not available. Use --list-formats for a list of available formats"
-  },
   {
    "key": "youtube:bvyLscExeG4",
    "source": "youtube real_neox-EDITS",
@@ -2556,9 +2545,43 @@
     }
    ],
    "detail": "scene 7 of a compilation (127s+44s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:jB7pM4CfYxE#7",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "45",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=jB7pM4CfYxE",
+   "at": "2026-12-01T03:01:49+00:00",
+   "status": "posted",
+   "package": "20261201-0302-2347bd",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/mzxmVF25zfk",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgY-AcIq3qJ/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/2089822975007429",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 8 of a compilation (172s+30s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-01T01:02:27+00:00",
+ "last_run": "2026-12-01T03:01:48+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
