@@ -403,7 +403,8 @@
    "youtube:goJNGF1YzJM#6",
    "youtube:goJNGF1YzJM#7",
    "youtube:goJNGF1YzJM#8",
-   "youtube:goJNGF1YzJM#9"
+   "youtube:goJNGF1YzJM#9",
+   "youtube:goJNGF1YzJM#10"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -414,11 +415,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-29T07:07:08+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-29T16:53:55+00:00",
    "ok": true,
@@ -563,21 +559,14 @@
    "at": "2026-12-02T07:02:00+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-02T09:01:58+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:p6uIU6RKAC0",
-   "source": "youtube CLIPSEDIT.88",
-   "title": "\"The Creator... \ud83d\uddff\" - Stan Lee Edit | Undress Rehearsal (Hardtekk - Slowed) #shorts #fyp",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=p6uIU6RKAC0",
-   "at": "2026-11-26T20:31:47+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] p6uIU6RKAC0: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:QZugI3LsTgg",
    "source": "youtube CLIPSEDIT.88",
@@ -2880,9 +2869,43 @@
     }
    ],
    "detail": "scene 10 of a compilation (268s+39s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:goJNGF1YzJM#10",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "44",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=goJNGF1YzJM",
+   "at": "2026-12-02T09:01:59+00:00",
+   "status": "posted",
+   "package": "20261202-0903-7eeeda",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/VhzQ9CXyjrM",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgcMFueB7g5/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1862102525211209",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 11 of a compilation (307s+56s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-02T07:02:00+00:00",
+ "last_run": "2026-12-02T09:01:58+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
