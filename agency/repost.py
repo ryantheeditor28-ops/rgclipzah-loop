@@ -733,6 +733,34 @@ def _attempts(state: dict, key: str) -> int:
     return sum(1 for it in state["items"] if it.get("key") == key)
 
 
+def _caption_key(hook: str) -> str:
+    """Caption identity: lowercased, every non-word char stripped."""
+    return re.sub(r"[^\w]+", "", hook.lower())
+
+
+def _dup_caption(state: dict, item: dict) -> bool:
+    """True when this video's caption would repeat a recently posted one.
+
+    Source creators sometimes title every upload the same, so video-ID
+    dedupe alone let one caption ship on post after post. Compare captions
+    instead: a fresh video whose caption matches the recent history is
+    skipped. (Compilation scenes are exempt - they get numbered captions.)"""
+    if item.get("kind") != "video":
+        return False
+    key = _caption_key(_hook(item["title"]))
+    return bool(key) and key in state.get("hook_history", [])
+
+
+def _remember_caption(state: dict, item: dict) -> None:
+    """Record a shipped caption so the same text does not repeat soon."""
+    key = _caption_key(_hook(item["title"]))
+    if not key:
+        return
+    hist = [k for k in state.get("hook_history", []) if k != key]
+    hist.append(key)
+    state["hook_history"] = hist[-40:]
+
+
 def _attempts_split(state: dict, key: str) -> int:
     """Failed attempts on a compilation video, counting every scene of it.
 
@@ -833,7 +861,11 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                 continue
             if _attempts(state, cand["key"]) < 3:
                 fresh.append(cand)
-        log(f"repost: {source['kind']} {source['ident']}: {len(fresh)} new of {len(found)}")
+        dupes = 0 if source.get("split") else sum(1 for i in fresh if _dup_caption(state, i))
+        if dupes:
+            fresh = [i for i in fresh if not _dup_caption(state, i)]
+        log(f"repost: {source['kind']} {source['ident']}: {len(fresh)} new of {len(found)}"
+            + (f", {dupes} skipped (caption repeats a recent post)" if dupes else ""))
         for item in fresh[:source["max_per_run"]]:
             if len(made) >= cycle_limit:
                 break
@@ -860,7 +892,11 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                         # number, so the next cycle picks the next scene
                         entry["key"] = f"{item['key']}#{clip_index}"
                         entry["title"] = item["title"]
-                        item["title"] = SPLIT_TITLE
+                        # every scene ships with a unique neutral caption -
+                        # a bare "Movie Scene" would repeat on every scene
+                        scene_no = int(state.get("scene_no", 0) or 0) + 1
+                        state["scene_no"] = scene_no
+                        item["title"] = f"{SPLIT_TITLE} #{scene_no}"
                         scene_note = (f"scene {clip_index + 1} of a compilation "
                                       f"({bounds[0]:.0f}s+{bounds[1]:.0f}s)")
                         entry["detail"] = scene_note
@@ -910,6 +946,7 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                     # the base video is consumed too, so it is not picked up
                     # again as a whole
                     _mark_seen(state, source["id"], item["key"])
+                _remember_caption(state, item)
                 made.append(entry)
                 made_kinds[qk] += 1
             else:
