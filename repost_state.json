@@ -400,7 +400,8 @@
    "youtube:goJNGF1YzJM#3",
    "youtube:goJNGF1YzJM#4",
    "youtube:goJNGF1YzJM#5",
-   "youtube:goJNGF1YzJM#6"
+   "youtube:goJNGF1YzJM#6",
+   "youtube:goJNGF1YzJM#7"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -411,11 +412,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-28T23:01:06+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-29T01:01:32+00:00",
    "ok": true,
@@ -560,21 +556,14 @@
    "at": "2026-12-02T01:02:11+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-02T03:02:02+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:JPhlIR4MUGI",
-   "source": "youtube Editclips-k2r",
-   "title": "I don't love you\ud83d\udc94 | Spiderman brand new day | Song - Love me not | #marvel #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=JPhlIR4MUGI",
-   "at": "2026-11-26T20:31:41+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] JPhlIR4MUGI: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:0uvo_5a7pwI",
    "source": "youtube Armanyt89",
@@ -2811,9 +2800,43 @@
     }
    ],
    "detail": "scene 7 of a compilation (157s+50s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:goJNGF1YzJM#7",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "44",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=goJNGF1YzJM",
+   "at": "2026-12-02T03:02:03+00:00",
+   "status": "posted",
+   "package": "20261202-0302-379a2e",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/Ng8jvEMQazU",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/Dgbi6xYvC-B/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1584257493526192",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 8 of a compilation (207s+28s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-02T01:02:11+00:00",
+ "last_run": "2026-12-02T03:02:02+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
