@@ -407,7 +407,8 @@
    "youtube:goJNGF1YzJM#10",
    "youtube:goJNGF1YzJM#11",
    "youtube:pFULsz2niDU#0",
-   "youtube:pFULsz2niDU"
+   "youtube:pFULsz2niDU",
+   "youtube:pFULsz2niDU#1"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -418,11 +419,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-30T03:01:35+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-30T05:01:23+00:00",
    "ok": true,
@@ -567,21 +563,14 @@
    "at": "2026-12-02T13:02:15+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-02T15:02:05+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:mhUZSIHX8kw",
-   "source": "youtube FireflyEdtx",
-   "title": "\"He Saved Everyone\" | Kingsman: The Secret Service | Raya - Zericxxn #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=mhUZSIHX8kw",
-   "at": "2026-11-26T20:31:53+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] mhUZSIHX8kw: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:I0aA6mFZbTs",
    "source": "youtube xCROSSx3",
@@ -2950,9 +2939,43 @@
     }
    ],
    "detail": "scene 1 of a compilation (0s+17s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:pFULsz2niDU#1",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "43",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=pFULsz2niDU",
+   "at": "2026-12-02T15:02:06+00:00",
+   "status": "posted",
+   "package": "20261202-1502-b3e573",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/Ndxa8vqI0EQ",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/Dgc1R85uB8K/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1853095685811877",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 2 of a compilation (17s+37s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-02T13:02:15+00:00",
+ "last_run": "2026-12-02T15:02:05+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
