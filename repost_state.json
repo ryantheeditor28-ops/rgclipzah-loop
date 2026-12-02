@@ -399,7 +399,8 @@
    "youtube:goJNGF1YzJM#2",
    "youtube:goJNGF1YzJM#3",
    "youtube:goJNGF1YzJM#4",
-   "youtube:goJNGF1YzJM#5"
+   "youtube:goJNGF1YzJM#5",
+   "youtube:goJNGF1YzJM#6"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -410,11 +411,6 @@
   "8f30488e": []
  },
  "runs": [
-  {
-   "at": "2026-11-28T20:31:42+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video), 26 failed"
-  },
   {
    "at": "2026-11-28T23:01:06+00:00",
    "ok": true,
@@ -559,21 +555,14 @@
    "at": "2026-12-01T23:02:02+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-02T01:02:11+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:zlQ49pzHu-8",
-   "source": "youtube Editclips-k2r",
-   "title": "Spidey show his 10% power\ud83d\udc80\ud83d\udd25 | Spiderman brand new day | Song - NO PROMENADA #marvel #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=zlQ49pzHu-8",
-   "at": "2026-11-26T20:31:39+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] zlQ49pzHu-8: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:JPhlIR4MUGI",
    "source": "youtube Editclips-k2r",
@@ -2788,9 +2777,43 @@
     }
    ],
    "detail": "scene 6 of a compilation (139s+14s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:goJNGF1YzJM#6",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "44",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=goJNGF1YzJM",
+   "at": "2026-12-02T01:02:12+00:00",
+   "status": "posted",
+   "package": "20261202-0103-827a9c",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/2JdnxOcJy30",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DgbVLG-PH9V/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1821598515814119",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 7 of a compilation (157s+50s); youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-01T23:02:02+00:00",
+ "last_run": "2026-12-02T01:02:11+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
