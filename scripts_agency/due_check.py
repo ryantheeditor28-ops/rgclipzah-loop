@@ -1,11 +1,15 @@
 """Cheap "is a post due?" gate for the GitHub Actions loop.
 
-The external trigger (cron-job.org) fires on a fixed 2-hour grid. This script
+The external trigger (cron-job.org) fires on a fixed grid. This script
 answers the only question worth asking before we burn runner minutes on
 apt-get, the POT provider and a video download:
 
     has it been at least the configured post gap (minus a small tolerance
     band that absorbs trigger jitter and run latency) since the last post?
+
+The cadence lives in repost_state.json (min_post_gap_h, 48 hours for this
+feed) - the trigger stays frequent on purpose: the gate picks the first
+slot after the gap, so a missed slot costs an hour, not a day.
 
 Stdlib only, on purpose: it has to run before `pip install`.
 
@@ -74,9 +78,9 @@ def main() -> int:
         return 0
 
     try:
-        gap_h = float(cfg.get("min_post_gap_h", 2) or 0)
+        gap_h = float(cfg.get("min_post_gap_h", 48) or 0)
     except (TypeError, ValueError):
-        gap_h = 2.0
+        gap_h = 48.0
     if gap_h <= 0:
         _emit(True, "no post gap configured - always due")
         return 0

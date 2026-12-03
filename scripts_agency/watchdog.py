@@ -23,8 +23,8 @@ Environment:
     GH_TOKEN        GitHub token with actions:write and issues:write
     GH_REPO         owner/repo
     CRONJOB_API_KEY optional cron-job.org API key, for the re-enable step
-    WATCHDOG_STALL_H  silence that counts as late (default 3.5)
-    WATCHDOG_DEAD_H   silence that counts as dead (default 6)
+    WATCHDOG_STALL_H  silence that counts as late (default 50)
+    WATCHDOG_DEAD_H   silence that counts as dead (default 60)
 """
 from __future__ import annotations
 
@@ -42,8 +42,12 @@ STATE_PATH = ROOT / "repost_state.json"
 API = "https://api.github.com"
 CRON_API = "https://api.cron-job.org"
 
-STALL_HOURS = float(os.environ.get("WATCHDOG_STALL_H", "3.5"))
-DEAD_HOURS = float(os.environ.get("WATCHDOG_DEAD_H", "6"))
+# The feed posts once every 48 hours, so "late" cannot mean "three hours of
+# silence" any more - the thresholds sit above one full cadence (48h) plus
+# the 15-minute tolerance band, otherwise the watchdog would call a healthy
+# feed dead and keep re-triggering it.
+STALL_HOURS = float(os.environ.get("WATCHDOG_STALL_H", "50"))
+DEAD_HOURS = float(os.environ.get("WATCHDOG_DEAD_H", "60"))
 ISSUE_TITLE = "repost feed stalled"
 ISSUE_LABEL = "watchdog"
 

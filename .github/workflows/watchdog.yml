@@ -41,4 +41,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
           CRONJOB_API_KEY: ${{ secrets.CRONJOB_API_KEY }}
           TRIGGER_PAT: ${{ secrets.TRIGGER_PAT }}
+          # the feed posts once every 48 hours: "late" is silence past one
+          # full cadence, "dead" is silence past the next slot
+          WATCHDOG_STALL_H: "50"
+          WATCHDOG_DEAD_H: "60"
         run: python scripts_agency/watchdog.py

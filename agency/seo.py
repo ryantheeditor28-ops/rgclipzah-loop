@@ -361,6 +361,9 @@ def _hook_for(meta: dict) -> str:
 
     The source's own title is only used when it reads like a scene line -
     their titles are usually track names, and the song name never ships."""
+    forced = str(meta.get("forced_hook") or "").strip()
+    if forced:
+        return sanitize(forced)
     title = _clean_source_title(meta)
     emoji = _pick(_HOOK_EMOJI, _seed(meta) + "|e")
     if title and _is_title_like(title) and not _looks_like_music_title(title):

@@ -9,7 +9,11 @@ name: RGCIPZAH repost loop
 # deliberately the opposite minute to the cron-job.org slot, so that while
 # cron-job.org is healthy the backstop always lands less than the post gap
 # after the last post and the due-gate skips it. If cron-job.org dies, the
-# backstop starts carrying the feed on its own, one post per slot.
+# backstop starts carrying the feed on its own.
+#
+# The CADENCE lives in the due-gate, not in the trigger: repost_state.json
+# carries min_post_gap_h = 48, so the feed publishes one upload every
+# 48 hours and the hourly trigger only decides which slot it lands on.
 on:
   schedule:
     - cron: "7 * * * *"

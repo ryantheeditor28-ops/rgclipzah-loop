@@ -49,18 +49,119 @@ _DEFAULTS = {
     "mode": "gate",
     "video_platforms": ["instagram", "facebook", "youtube", "x", "tiktok"],
     "image_platforms": ["instagram", "facebook"],
-    "interval_minutes": 60,
+    "interval_minutes": 2880,   # 48 hours - one post every two days
     "enabled": False,
     "daily_cap": 12,
     "daily_image_cap": 8,
     "daily_video_cap": 8,
     "max_age_h": 48,
-    "min_post_gap_h": 0,
+    "min_post_gap_h": 48,
     "post_gap_slack_min": 15,
 }
 
 _lock = threading.Lock()          # one download/post cycle at a time
 _running = False                  # mirrored into state for the UI
+
+
+# ----------------------------------------------------------------- pending
+# A "pending post" is a video the operator picked by URL and wants published
+# on the next slot, ahead of anything the grab list finds. It lives in
+# repost_state.json (the worker commits that file after every run), so the
+# entry survives on the runner and is picked up by the next cycle:
+#
+#   "pending_posts": [
+#     {"url": "https://www.youtube.com/shorts/xxxx",
+#      "platforms": ["youtube", "instagram", "facebook"],
+#      "hook": "optional caption hook"}
+#   ]
+#
+# The first entry is consumed by the next cycle; it is removed from the list
+# once it has been published (or dropped after repeated failures).
+
+def _normalize_pending(raw) -> list[dict]:
+    """Clean the pending_posts list: one dict per URL, known platforms only."""
+    out: list[dict] = []
+    if not isinstance(raw, list):
+        return out
+    for entry in raw:
+        if not isinstance(entry, dict):
+            continue
+        url = str(entry.get("url") or "").strip()
+        if not url:
+            continue
+        plats = [p for p in dict.fromkeys(entry.get("platforms") or []) if p in PLATFORMS]
+        item = {"url": url, "platforms": plats,
+                "hook": str(entry.get("hook") or "").strip()[:120]}
+        if entry.get("title"):
+            item["title"] = str(entry["title"]).strip()[:120]
+        try:
+            item["attempts"] = max(0, int(entry.get("attempts", 0) or 0))
+        except (TypeError, ValueError):
+            item["attempts"] = 0
+        out.append(item)
+    return out
+
+
+def _pending_entry(state: dict) -> dict | None:
+    """The pending post the next cycle should publish, if any."""
+    pending = state.get("config", {}).get("pending_posts") or []
+    return pending[0] if pending else None
+
+
+def _video_id(url: str) -> str:
+    """The YouTube id inside a watch/shorts URL (falls back to a hash)."""
+    m = re.search(r"(?:shorts/|watch\?v=|/v/)([A-Za-z0-9_-]{6,})", url or "")
+    if m:
+        return m.group(1)
+    return hashlib.sha1((url or "").encode()).hexdigest()[:12]
+
+
+def _run_pending_post(state: dict, rcfg: dict, agency: dict, pending: dict) -> tuple[dict | None, str]:
+    """Publish one queued URL: download -> branded edit -> package -> post.
+
+    Returns (state entry, error). The entry is None when the clip could not
+    be produced; the pending slot stays queued (with an attempt counter) so
+    the next cycle tries again.
+    """
+    url = str(pending.get("url") or "").strip()
+    key = f"youtube:{_video_id(url)}"
+    item = {"key": key, "title": pending.get("title") or url, "url": url,
+            "permalink": url, "author": "", "kind": "video", "views": 0, "when": 0.0,
+            "description": "", "forced_hook": str(pending.get("hook") or "")}
+    entry = {"key": key, "source": "queued link", "title": item["title"],
+             "kind": "video", "url": url, "at": _now_iso(), "status": "failed",
+             "package": "", "results": [], "detail": ""}
+    try:
+        file, why = _download(item)
+        if not file:
+            return None, why or "download failed"
+        # the source description is dropped by default - a queued clip gets a
+        # clean house-style caption (hook + CTA + bio + hashtags), never the
+        # original poster's text
+        if not pending.get("keep_description"):
+            item["description"] = ""
+        clip = _edit_video(file, item, job_key=key)
+        if not clip:
+            return None, "Grand6 edit failed - see agency logs"
+        platforms = list(pending.get("platforms") or rcfg["video_platforms"])
+        meta = _package(item, clip, rcfg, agency, edited=True, platforms=platforms)
+        entry["package"] = meta["id"]
+        entry["title"] = item["title"]
+        if rcfg["mode"] == "auto":
+            results = _post_now(meta, agency)
+            entry["results"] = [{"platform": r.get("platform", ""), "ok": bool(r.get("ok")),
+                                 "url": r.get("url", ""), "error": str(r.get("error", ""))[:160],
+                                 "quota": bool(r.get("quota"))} for r in results]
+            entry["status"] = "posted" if any(r["ok"] for r in entry["results"]) else "failed"
+            entry["detail"] = "; ".join(f"{r['platform']}: {r['error'] or 'posted'}"
+                                        for r in entry["results"])
+        else:
+            entry["status"] = "packaged"
+            entry["detail"] = "edited with Grand6, waiting at the Approval Gate"
+        return entry, ""
+    except Exception as exc:  # noqa: BLE001
+        log(f"repost: queued link failed: {exc!r}", level="error")
+        return None, repr(exc)[:300]
 
 
 # ----------------------------------------------------------------- state
@@ -92,6 +193,7 @@ def _save_state(state: dict) -> None:
 def normalize_config(raw: dict) -> dict:
     cfg = {**_DEFAULTS, **(raw or {})}
     cfg["mode"] = "auto" if cfg.get("mode") == "auto" else "gate"
+    cfg["pending_posts"] = _normalize_pending(cfg.get("pending_posts"))
     for key in ("video_platforms", "image_platforms"):
         want = cfg.get(key) or _DEFAULTS[key]
         cfg[key] = [p for p in dict.fromkeys(want) if p in PLATFORMS]
@@ -187,6 +289,10 @@ def _next_due(state: dict) -> str:
 def save_config(raw: dict) -> dict:
     with _lock:
         state = load_state()
+        # a queued one-off must survive a config edit from the dashboard
+        if "pending_posts" not in (raw or {}):
+            raw = {**(raw or {}),
+                   "pending_posts": state["config"].get("pending_posts") or []}
         state["config"] = normalize_config(raw)
         _save_state(state)
     log(f"repost: config saved ({len(state['config']['sources'])} source(s), mode={state['config']['mode']})")
@@ -593,9 +699,12 @@ def _ig_accepts(file: Path) -> bool:
         return True
 
 
-def _package(item: dict, file: Path, rcfg: dict, agency: dict, *, edited: bool = False) -> dict:
+def _package(item: dict, file: Path, rcfg: dict, agency: dict, *, edited: bool = False,
+             platforms: list[str] | None = None) -> dict:
     image = _is_image(file)
-    platforms = rcfg["image_platforms"] if image else rcfg["video_platforms"]
+    platforms = list(platforms) if platforms else (rcfg["image_platforms"] if image
+                                                  else rcfg["video_platforms"])
+    platforms = [p for p in dict.fromkeys(platforms) if p in PLATFORMS]
     wide = image and not _ig_accepts(file)
     if wide:
         platforms = [p for p in platforms if p != "instagram"]
@@ -609,6 +718,11 @@ def _package(item: dict, file: Path, rcfg: dict, agency: dict, *, edited: bool =
                f"({'grand6 edit' if edited else 'raw'})"
                + (", ultra-wide image so facebook only" if wide else "")),
     )
+    # a queued one-off may carry its own hook line
+    forced = str(item.get("forced_hook") or "").strip()
+    if forced:
+        meta["forced_hook"] = forced
+        queue.save_meta(meta)
     # every post gets the strategist captions (hook, original description,
     # credit, CTA, platform-tuned hashtags) - images and videos alike
     for p, cap in seo.fill_captions(meta, cfg=agency).items():
@@ -668,21 +782,22 @@ def _last_post_at(state: dict) -> datetime.datetime | None:
 def _effective_gap_h(cfg: dict) -> float:
     """The gap we actually enforce: nominal gap minus a tolerance band.
 
-    The external trigger (cron-job.org) fires on a fixed grid - every 2
-    hours. A post is not stamped at the instant the trigger fires: discovery,
+    The external trigger (cron-job.org) fires on a fixed grid - hourly.
+    A post is not stamped at the instant the trigger fires: discovery,
     download, render and upload take a few minutes, so the recorded
     timestamp lands a minute or two AFTER the slot. Comparing that stamp
-    against the next slot with a strict `>= 2h` rejects the next slot and
-    pushes the post to the one after it - a 4-hour gap, which is exactly
-    the "3 hours, then 12 hours" pattern this loop used to show.
+    against the next slot with a strict `>= gap` rejects the next slot and
+    pushes the post to the one after it - double the intended gap.
 
-    The tolerance band lets the engine post on the next grid slot instead
-    of skipping it, while still refusing to post twice inside one slot.
+    The tolerance band lets the engine post on the first grid slot after
+    the gap instead of skipping it, while still refusing to post twice
+    inside one slot. With the 48-hour cadence that means 47h45m is enough
+    to publish, and the next post lands one slot later.
     """
     try:
-        gap = float(cfg.get("min_post_gap_h", 0) or 0)
+        gap = float(cfg.get("min_post_gap_h", 48) or 0)
     except (TypeError, ValueError):
-        gap = 0.0
+        gap = 48.0
     try:
         slack = float(cfg.get("post_gap_slack_min", 0) or 0) / 60.0
     except (TypeError, ValueError):
@@ -829,6 +944,45 @@ def _run_cycle_inner(only_source: str | None, max_items: int | None) -> dict:
                 state["last_run"] = ran_at
                 _save_state(state)
                 return {"ok": True, "summary": summary, "items": []}
+
+    # A queued one-off (the operator picked a clip by URL) is published
+    # FIRST and takes the whole slot: it is the next upload, so the regular
+    # grab list does not also post in the same cycle. It waits for the same
+    # post gap as everything else - "queued for the next slot", not "now".
+    pending = _pending_entry(state)
+    if pending:
+        entry, err = _run_pending_post(state, rcfg, cfg, pending)
+        state["items"] = [*state["items"][-99:], entry] if entry else state["items"]
+        if entry and entry["status"] in ("posted", "packaged"):
+            _mark_seen(state, "pending", entry["key"])
+            made.append(entry)
+            made_kinds["video"] += 1
+            state["config"]["pending_posts"] = [
+                p for p in (state["config"].get("pending_posts") or [])[1:]]
+            summary = (f"queued link published: {entry['title'][:60]} "
+                       f"({entry['detail'][:120]})")
+            state["runs"] = [*state["runs"][-29:], {"at": ran_at, "ok": True, "summary": summary}]
+            state["last_run"] = ran_at
+            _save_state(state)
+            return {"ok": True, "summary": summary, "items": made, "failures": failures}
+        # failed: keep it queued (so it stays the next upload) and count the
+        # attempt; after 3 failures it is dropped so the feed can resume
+        attempts = int(pending.get("attempts", 0) or 0) + 1
+        plist = list(state["config"].get("pending_posts") or [])
+        if attempts >= 3:
+            plist = plist[1:]
+            failures.append(f"queued link failed 3 times: {err[:80]}")
+        else:
+            plist[0] = {**plist[0], "attempts": attempts}
+            failures.append(f"queued link failed (attempt {attempts}): {err[:80]}")
+        state["config"]["pending_posts"] = plist
+        state["runs"] = [*state["runs"][-29:], {"at": ran_at, "ok": False,
+                                                "summary": f"queued link failed: {err[:120]}",
+                                                "error": err[:300]}]
+        state["last_run"] = ran_at
+        _save_state(state)
+        return {"ok": False, "summary": f"queued link failed: {err[:120]}",
+                "items": [], "failures": failures}
 
     for source in rcfg["sources"]:
         if only_source and source["id"] != only_source:

@@ -11,19 +11,22 @@ runs. Measured on this account:
   * a second private repo with a 30-minute cron fired ONCE in ~20 hours
 
 So `on: schedule` is a lottery, not a timer. cron-job.org POSTs to the
-worker's dispatch endpoint every 2 hours instead; that has been reliable
+worker's dispatch endpoint every hour instead; that has been reliable
 for the sibling GTA6 loop and is not subject to GitHub's scheduler.
 
 The schedule
 ------------
-UTC, minute 7 of every even hour. The GitHub cron backstop in loop.yml
-uses the identical grid ("7 */2 * * *"), so if cron-job.org is down the
-fallback lands on the same slot - and because both hit the same minute,
-the workflow's due-gate plus its concurrency group guarantee a single post
-per slot rather than a double post.
+UTC, minute 0 of every hour. The GitHub cron backstop in loop.yml uses
+minute 7 ("7 * * * *"), so the two never land in the same minute.
 
-Minute 7 rather than 0 because GitHub recommends avoiding the top of the
-hour, where scheduled workflows queue up and run late.
+The trigger stays frequent on purpose: the CADENCE lives in the workflow's
+due-gate (repost_state.json: min_post_gap_h = 48), not in the trigger.
+The gate publishes on the first slot after the gap, so a missed slot costs
+an hour instead of a day - which is exactly what a 2-day cron grid would
+not give us.
+
+Minute 0 rather than 7 because GitHub recommends avoiding the top of the
+hour for its own scheduler - and the backstop owns that minute here.
 
 Credentials
 -----------
@@ -64,9 +67,9 @@ DISPATCH_URL = (
 )
 
 # cron-job.org JobSchedule semantics: -1 means "every" for that field.
-# Hourly at minute 0, UTC. The workflow's own due-gate then posts every
-# other hour, so the visible cadence is one post every 2 hours with an
-# exact 2h gap.
+# Hourly at minute 0, UTC. The workflow's own due-gate then decides when
+# a post is actually due - with min_post_gap_h = 48 the feed publishes one
+# upload every 48 hours, on the first slot after the gap.
 #
 # Minute 0 is deliberately opposite the GitHub `on: schedule` backstop
 # ("7 * * * *"), so the two never land in the same minute and the
