@@ -273,7 +273,7 @@
    "instagram",
    "facebook"
   ],
-  "interval_minutes": 120,
+  "interval_minutes": 2880,
   "enabled": true,
   "daily_cap": 999,
   "daily_image_cap": 999,
