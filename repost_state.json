@@ -280,7 +280,18 @@
   "daily_video_cap": 999,
   "max_age_h": 72,
   "min_post_gap_h": 48,
-  "post_gap_slack_min": 15
+  "post_gap_slack_min": 15,
+  "pending_posts": [
+   {
+    "url": "https://www.youtube.com/shorts/sJ_smuC5JrU",
+    "platforms": [
+     "youtube",
+     "instagram",
+     "facebook"
+    ],
+    "hook": "The most disturbing plot twist in traffic stop history \ud83e\udd2f"
+   }
+  ]
  },
  "seen": {
   "227ffa39": [
