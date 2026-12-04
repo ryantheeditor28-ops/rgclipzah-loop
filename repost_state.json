@@ -281,17 +281,7 @@
   "max_age_h": 72,
   "min_post_gap_h": 48,
   "post_gap_slack_min": 15,
-  "pending_posts": [
-   {
-    "url": "https://www.youtube.com/shorts/sJ_smuC5JrU",
-    "platforms": [
-     "youtube",
-     "instagram",
-     "facebook"
-    ],
-    "hook": "The most disturbing plot twist in traffic stop history \ud83e\udd2f"
-   }
-  ]
+  "pending_posts": []
  },
  "seen": {
   "227ffa39": [
@@ -429,14 +419,12 @@
   "5d723db4": [],
   "1bbbb631": [],
   "4fdca86a": [],
-  "8f30488e": []
+  "8f30488e": [],
+  "pending": [
+   "youtube:sJ_smuC5JrU"
+  ]
  },
  "runs": [
-  {
-   "at": "2026-11-30T11:01:06+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-30T13:01:09+00:00",
    "ok": true,
@@ -581,21 +569,14 @@
    "at": "2026-12-02T21:02:03+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-04T21:02:25+00:00",
+   "ok": true,
+   "summary": "queued link published: The Most disturbing plot twist in traffic stop history... \ud83e\udd2f (youtube: posted; instagram: posted; facebook: posted)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:NpkY20q8vkA",
-   "source": "youtube Maqurak",
-   "title": "\"He Got Lost in the Forest\ud83d\udc80\" | Jungle | House of Memories - Panic! At The Disco",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=NpkY20q8vkA",
-   "at": "2026-11-26T20:32:01+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] NpkY20q8vkA: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:JSnBVkCcfIw",
    "source": "youtube Ardan-editzz",
@@ -3052,9 +3033,43 @@
     }
    ],
    "detail": "scene 5 of a compilation (94s+50s); youtube: posted; instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:sJ_smuC5JrU",
+   "source": "queued link",
+   "title": "The Most disturbing plot twist in traffic stop history... \ud83e\udd2f",
+   "kind": "video",
+   "url": "https://www.youtube.com/shorts/sJ_smuC5JrU",
+   "at": "2026-12-04T21:02:25+00:00",
+   "status": "posted",
+   "package": "20261204-2102-e12b27",
+   "results": [
+    {
+     "platform": "youtube",
+     "ok": true,
+     "url": "https://www.youtube.com/shorts/XzjfF_Pb_nc",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/Dgin_p7qmw4/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1138461699093600",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "youtube: posted; instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-02T21:02:03+00:00",
+ "last_run": "2026-12-04T21:02:25+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
