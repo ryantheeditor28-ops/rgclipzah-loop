@@ -414,7 +414,8 @@
    "youtube:pFULsz2niDU#4",
    "youtube:pFULsz2niDU#5",
    "youtube:pFULsz2niDU#6",
-   "youtube:pFULsz2niDU#7"
+   "youtube:pFULsz2niDU#7",
+   "youtube:pFULsz2niDU#8"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -428,11 +429,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-30T19:01:01+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-30T21:01:07+00:00",
    "ok": true,
@@ -577,21 +573,14 @@
    "at": "2026-12-10T21:02:34+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-12T21:01:49+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:4Gzp45WvCws",
-   "source": "youtube buschx_ae",
-   "title": "CHAI TEA \u2615\ufe0f // Presets in bio // #spiderman #edit #milesmorales #tomholland",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=4Gzp45WvCws",
-   "at": "2026-11-26T20:32:09+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] 4Gzp45WvCws: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:rm5rGt1O_3k",
    "source": "youtube Avexnedit",
@@ -3115,9 +3104,36 @@
     }
    ],
    "detail": "scene 8 of a compilation (229s+50s); instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:pFULsz2niDU#8",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "43",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=pFULsz2niDU",
+   "at": "2026-12-12T21:01:50+00:00",
+   "status": "posted",
+   "package": "20261212-2102-2a885f",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/Dg3OXjVpmIr/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1780031109734919",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 9 of a compilation (279s+49s); instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-10T21:02:34+00:00",
+ "last_run": "2026-12-12T21:01:49+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -3139,7 +3155,8 @@
   "whatifsheisindoomsdaykarvenoraslowed",
   "moviescene1",
   "moviescene2",
-  "moviescene3"
+  "moviescene3",
+  "moviescene4"
  ],
  "split_segments": {
   "youtube:jB7pM4CfYxE": [
@@ -3337,5 +3354,5 @@
    ]
   ]
  },
- "scene_no": 3
+ "scene_no": 4
 }
