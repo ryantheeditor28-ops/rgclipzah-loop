@@ -415,7 +415,8 @@
    "youtube:pFULsz2niDU#5",
    "youtube:pFULsz2niDU#6",
    "youtube:pFULsz2niDU#7",
-   "youtube:pFULsz2niDU#8"
+   "youtube:pFULsz2niDU#8",
+   "youtube:pFULsz2niDU#9"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -429,11 +430,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-11-30T21:01:07+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-11-30T23:01:49+00:00",
    "ok": true,
@@ -578,21 +574,14 @@
    "at": "2026-12-12T21:01:49+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-14T21:01:59+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:rm5rGt1O_3k",
-   "source": "youtube Avexnedit",
-   "title": "\"Real voices\"- Lambo Edit |Montagem alquimia",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=rm5rGt1O_3k",
-   "at": "2026-11-26T20:32:11+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] rm5rGt1O_3k: Video unavailable. This content isn\u2019t available."
-  },
   {
    "key": "youtube:KUFK69UMbbU",
    "source": "youtube Avexnedit",
@@ -3131,9 +3120,36 @@
     }
    ],
    "detail": "scene 9 of a compilation (279s+49s); instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:pFULsz2niDU#9",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "43",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=pFULsz2niDU",
+   "at": "2026-12-14T21:01:59+00:00",
+   "status": "posted",
+   "package": "20261214-2103-7d28df",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/Dg8YAnQhc9f/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1443325857789061",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 10 of a compilation (328s+51s); instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-12T21:01:49+00:00",
+ "last_run": "2026-12-14T21:01:59+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -3156,7 +3172,8 @@
   "moviescene1",
   "moviescene2",
   "moviescene3",
-  "moviescene4"
+  "moviescene4",
+  "moviescene5"
  ],
  "split_segments": {
   "youtube:jB7pM4CfYxE": [
@@ -3354,5 +3371,5 @@
    ]
   ]
  },
- "scene_no": 4
+ "scene_no": 5
 }
