@@ -417,7 +417,8 @@
    "youtube:pFULsz2niDU#6",
    "youtube:pFULsz2niDU#7",
    "youtube:pFULsz2niDU#8",
-   "youtube:pFULsz2niDU#9"
+   "youtube:pFULsz2niDU#9",
+   "youtube:pFULsz2niDU#10"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -431,11 +432,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-12-01T01:02:27+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-12-01T03:01:48+00:00",
    "ok": true,
@@ -580,21 +576,14 @@
    "at": "2026-12-16T21:02:43+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video), 30 failed"
+  },
+  {
+   "at": "2026-12-18T21:02:03+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:A7KXjMF58cs",
-   "source": "youtube sippymemes",
-   "title": "mr.beast just be doing anything \ud83d\ude2d\ud83d\udc94",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=A7KXjMF58cs",
-   "at": "2026-11-28T20:33:57+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] A7KXjMF58cs: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
-  },
   {
    "key": "youtube:nLiYPzwq01E",
    "source": "youtube sippymemes",
@@ -2684,9 +2673,36 @@
     }
    ],
    "detail": "instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:pFULsz2niDU#10",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "43",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=pFULsz2niDU",
+   "at": "2026-12-18T21:02:04+00:00",
+   "status": "posted",
+   "package": "20261218-2102-ae4aa1",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DhGrE9CJPDC/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1103661662731546",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 11 of a compilation (379s+16s); instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-16T21:02:43+00:00",
+ "last_run": "2026-12-18T21:02:03+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2711,7 +2727,8 @@
   "moviescene3",
   "moviescene4",
   "moviescene5",
-  "agirlordersicecreamandmeltswhatistheshopkeeper"
+  "agirlordersicecreamandmeltswhatistheshopkeeper",
+  "moviescene6"
  ],
  "split_segments": {
   "youtube:jB7pM4CfYxE": [
@@ -2909,5 +2926,5 @@
    ]
   ]
  },
- "scene_no": 5
+ "scene_no": 6
 }
