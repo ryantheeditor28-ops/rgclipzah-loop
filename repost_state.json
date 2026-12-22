@@ -419,7 +419,9 @@
    "youtube:pFULsz2niDU#8",
    "youtube:pFULsz2niDU#9",
    "youtube:pFULsz2niDU#10",
-   "youtube:pFULsz2niDU#11"
+   "youtube:pFULsz2niDU#11",
+   "youtube:sHAS4fU_aD8#0",
+   "youtube:sHAS4fU_aD8"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -433,11 +435,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-12-01T05:01:44+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-12-01T07:01:53+00:00",
    "ok": true,
@@ -582,21 +579,14 @@
    "at": "2026-12-20T21:02:09+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-22T21:02:03+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:coLt6CqIFYw",
-   "source": "youtube Editclips-k2r",
-   "title": "He got superhuman senses\ud83d\udc80\ud83d\udd25 | Daredevil (2003) | Song - RAYA (slowed) | #marvel #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=coLt6CqIFYw",
-   "at": "2026-11-28T20:35:02+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] coLt6CqIFYw: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
-  },
   {
    "key": "youtube:KD_oE27ER28",
    "source": "youtube Editclips-k2r",
@@ -2716,9 +2706,36 @@
     }
    ],
    "detail": "scene 12 of a compilation (396s+48s); instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:sHAS4fU_aD8#0",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "40",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=sHAS4fU_aD8",
+   "at": "2026-12-22T21:02:03+00:00",
+   "status": "posted",
+   "package": "20261222-2103-0e1f9d",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DhQ-V_XxlAl/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1042810958870919",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 1 of a compilation (0s+46s); instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-20T21:02:09+00:00",
+ "last_run": "2026-12-22T21:02:03+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2745,7 +2762,8 @@
   "moviescene5",
   "agirlordersicecreamandmeltswhatistheshopkeeper",
   "moviescene6",
-  "moviescene7"
+  "moviescene7",
+  "moviescene8"
  ],
  "split_segments": {
   "youtube:jB7pM4CfYxE": [
@@ -2941,7 +2959,89 @@
     443.4,
     45.18
    ]
+  ],
+  "youtube:sHAS4fU_aD8": [
+   [
+    0.0,
+    46.3
+   ],
+   [
+    46.3,
+    13.5
+   ],
+   [
+    59.8,
+    15.8
+   ],
+   [
+    75.6,
+    14.4
+   ],
+   [
+    90.0,
+    18.63
+   ],
+   [
+    108.63,
+    44.97
+   ],
+   [
+    153.6,
+    19.4
+   ],
+   [
+    173.0,
+    26.3
+   ],
+   [
+    199.3,
+    20.53
+   ],
+   [
+    219.83,
+    30.17
+   ],
+   [
+    250.0,
+    34.43
+   ],
+   [
+    284.43,
+    25.17
+   ],
+   [
+    309.6,
+    26.4
+   ],
+   [
+    336.0,
+    38.4
+   ],
+   [
+    374.4,
+    15.9
+   ],
+   [
+    390.3,
+    14.1
+   ],
+   [
+    404.4,
+    23.43
+   ],
+   [
+    427.83,
+    15.27
+   ],
+   [
+    443.1,
+    24.7
+   ],
+   [
+    467.8,
+    20.78
+   ]
   ]
  },
- "scene_no": 7
+ "scene_no": 8
 }
