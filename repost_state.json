@@ -421,7 +421,8 @@
    "youtube:pFULsz2niDU#10",
    "youtube:pFULsz2niDU#11",
    "youtube:sHAS4fU_aD8#0",
-   "youtube:sHAS4fU_aD8"
+   "youtube:sHAS4fU_aD8",
+   "youtube:sHAS4fU_aD8#1"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -435,11 +436,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-12-01T07:01:53+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-12-01T09:01:55+00:00",
    "ok": true,
@@ -584,21 +580,14 @@
    "at": "2026-12-22T21:02:03+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-24T21:02:12+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:KD_oE27ER28",
-   "source": "youtube Editclips-k2r",
-   "title": "Am Both\ud83d\udd25\ud83d\udc80 | Spiderman brand new day | Song - RAYA (slowed) | #marvel #edit #shorts",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=KD_oE27ER28",
-   "at": "2026-11-28T20:35:34+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] KD_oE27ER28: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
-  },
   {
    "key": "youtube:okBoq08tX3I",
    "source": "youtube Armanyt89",
@@ -2733,9 +2722,36 @@
     }
    ],
    "detail": "scene 1 of a compilation (0s+46s); instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:sHAS4fU_aD8#1",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "40",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=sHAS4fU_aD8",
+   "at": "2026-12-24T21:02:12+00:00",
+   "status": "posted",
+   "package": "20261224-2102-744219",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DhWH381NK-2/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1487645246147986",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 2 of a compilation (46s+14s); instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-22T21:02:03+00:00",
+ "last_run": "2026-12-24T21:02:12+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2763,7 +2779,8 @@
   "agirlordersicecreamandmeltswhatistheshopkeeper",
   "moviescene6",
   "moviescene7",
-  "moviescene8"
+  "moviescene8",
+  "moviescene9"
  ],
  "split_segments": {
   "youtube:jB7pM4CfYxE": [
@@ -3043,5 +3060,5 @@
    ]
   ]
  },
- "scene_no": 8
+ "scene_no": 9
 }
