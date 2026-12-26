@@ -422,7 +422,8 @@
    "youtube:pFULsz2niDU#11",
    "youtube:sHAS4fU_aD8#0",
    "youtube:sHAS4fU_aD8",
-   "youtube:sHAS4fU_aD8#1"
+   "youtube:sHAS4fU_aD8#1",
+   "youtube:sHAS4fU_aD8#2"
   ],
   "2c709f48": [],
   "a8c95400": [],
@@ -436,11 +437,6 @@
   ]
  },
  "runs": [
-  {
-   "at": "2026-12-01T09:01:55+00:00",
-   "ok": true,
-   "summary": "1 new post(s) processed (0 image, 1 video)"
-  },
   {
    "at": "2026-12-01T11:02:02+00:00",
    "ok": true,
@@ -585,21 +581,14 @@
    "at": "2026-12-24T21:02:12+00:00",
    "ok": true,
    "summary": "1 new post(s) processed (0 image, 1 video)"
+  },
+  {
+   "at": "2026-12-26T21:02:03+00:00",
+   "ok": true,
+   "summary": "1 new post(s) processed (0 image, 1 video)"
   }
  ],
  "items": [
-  {
-   "key": "youtube:okBoq08tX3I",
-   "source": "youtube Armanyt89",
-   "title": "She Came Back For Him..\ud83e\udd7a\u2764\ufe0f\" | The Magic Roads | Headlights ( feat. KIDDO) #shorts #kindness #magic",
-   "kind": "video",
-   "url": "https://www.youtube.com/watch?v=okBoq08tX3I",
-   "at": "2026-11-28T20:36:02+00:00",
-   "status": "failed",
-   "package": "",
-   "results": [],
-   "detail": "ERROR: [youtube] okBoq08tX3I: Failed to extract any player response; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you a"
-  },
   {
    "key": "youtube:8UMfWghyBz4",
    "source": "youtube Armanyt89",
@@ -2749,9 +2738,36 @@
     }
    ],
    "detail": "scene 2 of a compilation (46s+14s); instagram: posted; facebook: posted"
+  },
+  {
+   "key": "youtube:sHAS4fU_aD8#2",
+   "source": "youtube UCbBFrlkYfMyRXelvmfEL1zw",
+   "title": "40",
+   "kind": "video",
+   "url": "https://www.youtube.com/watch?v=sHAS4fU_aD8",
+   "at": "2026-12-26T21:02:04+00:00",
+   "status": "posted",
+   "package": "20261226-2102-e24396",
+   "results": [
+    {
+     "platform": "instagram",
+     "ok": true,
+     "url": "https://www.instagram.com/reel/DhbRdpSgtmJ/",
+     "error": "",
+     "quota": false
+    },
+    {
+     "platform": "facebook",
+     "ok": true,
+     "url": "https://www.facebook.com/reel/1845855490017229",
+     "error": "",
+     "quota": false
+    }
+   ],
+   "detail": "scene 3 of a compilation (60s+16s); instagram: posted; facebook: posted"
   }
  ],
- "last_run": "2026-12-24T21:02:12+00:00",
+ "last_run": "2026-12-26T21:02:03+00:00",
  "hook_history": [
   "mybrainisacomputer",
   "eveniflifeknockedhimdownhedwinitbackinthe",
@@ -2780,7 +2796,8 @@
   "moviescene6",
   "moviescene7",
   "moviescene8",
-  "moviescene9"
+  "moviescene9",
+  "moviescene10"
  ],
  "split_segments": {
   "youtube:jB7pM4CfYxE": [
@@ -3060,5 +3077,5 @@
    ]
   ]
  },
- "scene_no": 9
+ "scene_no": 10
 }
